@@ -1,0 +1,103 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+8951	Test Case	Ability to filter the AWB list by the full AWB number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed.
+"				
+			2	Enter the full AWB number in the "Filter by AWB Master" field.	"The full AWB number is entered.
+The matching AWB is displayed.
+There are no errors."				
+8952	Test Case	Ability to filter the AWB list by the last 3 digits of the AWB number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Enter the last 3 digits of the AWB number in the "Filter by AWB Master" field.	"The last 3 digits of the AWB number are entered.
+The matching AWB list is displayed.
+There are no errors."				
+8953	Test Case	Ability to filter the AWB list by the first 3 numbers of the AWB number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Enter the first 3 numbers of the AWB number in the "Filter by AWB Master" field.	"The first 3 numbers of the AWB number are entered.
+The matching AWB list is displayed.
+There are no errors."				
+8954	Test Case	Ability to filter the AWB list by the middle 3 digits of the AWB number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Enter the middle 3 digits of the AWB number in the "Filter by AWB Master" field.	"The middle 3 digits of the AWB number are entered.
+The matching AWB list is displayed.
+There are no errors."				
+8955	Test Case	Ability to filter the AWB list by the partial AWB number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Enter the first sequential 4 digits of the AWB number in the "Filter by AWB Master" field.	"The corresponding value are entered.
+The matching AWB list is displayed.
+There are no errors."				
+			3	Enter the last sequential 4 digits of the AWB number in the "Filter by AWB Master" field.	"The corresponding value are entered.
+The matching AWB list is displayed.
+There are no errors."				
+			4	Enter the middle sequential 4 digits of the AWB number in the "Filter by AWB Master" field.	"The corresponding value are entered.
+The matching AWB list is displayed.
+There are no errors."				
+			5	Enter 11 digits of the AWB number in the "Filter by AWB Master" field.	"The corresponding value are entered.
+The matching AWB list is displayed.
+There are no errors."				
+8956	Test Case	Ability to see the corresponding message if there is no AWB matches the filter input				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Enter 1 any digit of the AWB number in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The full AWB list is displayed.
+"				
+			3	Enter 2 any digits of the AWB number in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The full AWB list is displayed.
+"				
+			4	Enter any special chars in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			5	Enter any Cyrillik letters in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			6	Enter any Latin letters in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			7	Enter spaces in the "Filter by AWB Master" field.	The corresponding value is entered.The AWB list is not displayed.The notification message "No results found" is displayed.				
+			8	Enter the leading spaces followed by the part of the AWB number in the "Filter by AWB Master" field..	"The corresponding value is entered.
+The AWB list is changed according to the entered value.
+"				
+			9	Enter the trailing spaces followed after the part of the AWB number in the "Filter by AWB Master" field..	"The corresponding value is entered.
+The AWB list is changed according to the entered value.
+"				
+			10	Enter spaces in the middle of the AWB number in the "Filter by AWB Master" field.	The AWB list is not displayed.The notification message "No results found" is displayed.				
+			11	Enter 11 any digits that don't match no one AWB number in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			12	Enter the full existing AWB number + 1 any digit in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			13	Enter 100 digits in the "Filter by AWB Master" field.	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			14	"Enter the existing AWB number in the wrong format in the "Filter by AWB Master" field.
+E.g., 34545644645"	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			15	"Enter the existing AWB number with double dashes in the "Filter by AWB Master" field.
+E.g., 345--4564-4645"	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+			16	"Enter the existing AWB number with slashes in the "Filter by AWB Master" field.
+E.g., 345/4564/4645"	"The corresponding value is entered.
+The AWB list is not displayed.
+The notification message "No results found" is displayed."				
+8958	Test Case	Ability to see the corresponding error message if the request to filter by AWB Number fails with BE errors				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Intersept/Mock the request to filter AWBs and change the response status code to the 503 status.	"The request is sent with the 503 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong" is displayed on the page."				
+			3	Intersept/Mock the request to filter AWBs and change the response status code to the 502 status.	"The request is sent with the 502 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong" is displayed on the page."				
+			4	Intersept/Mock the request to filter AWBs and change the response status code to the 500 status.	"The request is sent with the 500 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong" is displayed on the page."				
+			5	Intersept/Mock the request to filter AWBs and change the response status code to the 400 status.	"The request is sent with the 400 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong" is displayed on the page."				

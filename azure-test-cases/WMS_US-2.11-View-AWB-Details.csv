@@ -1,0 +1,109 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9021	Test Case	Ability to open AWB Detailed View from AWB Summary				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Detailed View for any AWB.	The page is opened successfully.				
+			2	Look at the tab panel at the top of the page.	The Detailed view page is opened.				
+9022	Test Case	Ability to see one row per Sales Order inside HAWB				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Detailed View for the prepared Master AWB.	The Details tab is displayed with a list of rows.				
+			2	Find the HAWB that has multiple Sales Orders in Atlas	"Several rows with the same HAWB number are displayed. 
+Each row contains a different Sales Order Number value. 
+There are no rows that mix more than one SO."				
+9023	Test Case	Ability to see repeated HAWB-level attributes for multiple SOs				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Detailed View for the prepared Master AWB.	The Details table is displayed. 				
+			2	Locate rows that have the same HAWB number.	For these rows, HAWB-level attributes (Arrival Date, Truck Date, Account Name, Supplier, Brand, etc.) are identical and repeat across all rows with the same HAWB.				
+9024	Test Case	Ability to see all required columns on Details tab				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Detailed View for any Master AWB.	The Details tab with the table is displayed.				
+			2	Review the table header from left to right.	The following columns are present in the table: HAWB, Arrival Date, Sales Order Number, Truck Date, Status, Account Name, Supplier, Brand, Product Description, Box Type, Boxes Total, Weight, Print label. 				
+9025	Test Case	Ability to see read-only data in Details table				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Try to edit any value in the Details table (e.g., double click a cell).	The user cannot edit values in columns HAWB, Arrival Date, Sales Order Number, Truck Date, Status, Account Name, Supplier, Brand, Product Description, Box Type, Boxes Total, Weight.				
+			2	Try to save changes if any UI allows it.	No edit controls are available for these fields. Data remains unchanged and is shown as view-only.				
+9026	Test Case	Ability to see HAWB values for each row				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Review the HAWB column values in the table.	Each row contains a HAWB number that identifies the House Air Waybill number and may repeat for multiple rows.				
+9027	Test Case	Ability to see correct Arrival Date values				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open AWB Detailed View and review the Arrival Date column.	Each row shows a planned or actual Arrival Date in the configured date format and matches data from AWB Summary/Atlas. Values are read-only.				
+9029	Test Case	Ability to see Print label action per row				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Review the last column Print label in the table.	 A print icon or control is displayed for each row.				
+9030	Test Case	Ability to use sorting by Truck Date, Arrival Date and Supplier				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Details View for the prepared Master AWB.	The table is displayed and is sorted by Truck Date by default.				
+			2	Click the column header Truck Date several times.	"orting direction for Truck Date changes (ascending /descending). 
+Data in all pages is resorted server-side; no client-only sorting is applied."				
+			3	Click the column header Arrival Date.	Records are sorted by Arrival Date. Sorting is performed on the server and applied for all pages for this AWB				
+			4	Click the column header Supplier.	Records are sorted by Supplier. Sorting is performed on the server and applied for all pages for this AWB. No other columns support sorting and their headers are not clickable. 				
+9031	Test Case	Ability to select the appropriate pagination option in the pagination dropdown				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Details View.	"The "25 per page" option is selected by defoult.
+The pagination dropdown is closed.
+25 AWB items are displayed on the page."				
+			2	Select the "50 per page" option from the list.	"The "50 per page" option is marked as selected in the list.
+The pagination dropdown is closed.
+50 AWB items are displayed on the page."				
+			3	Select the "100 per page" option from the list.	"The "100 per page" option is marked as selected in the list.
+The pagination dropdown is closed.
+100 AWB items are displayed on the page."				
+9032	Test Case	Ability to change page size in pagination				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open AWB Details View for the prepared Master AWB.	The Details table is displayed with pagination. Page size 25 is selected by default.				
+			2	Open the page size dropdown near the paginator.	The dropdown is opened. The following options are displayed: 10, 25, 50, 100.				
+			3	Select the 50 option from the dropdown.	Page size is changed to 50. Up to 50 rows are displayed on the page. Data is reloaded from the server for the new page size.				
+			4	Select the 100 option from the dropdown.	Page size is changed to 100. Up to 100 rows are displayed on the page. Data is reloaded from the server for the new page size.				
+9033	Test Case	Ability to navigate between pages using paginator controls				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open AWB Details View	"The first page is displayed. 
+The paginator shows page information and navigation controls. "				
+			2	Click the control to go to the next page.	"The user is redirected to the next page. 
+The same sort order is applied. 
+The number of rows on the page matches the selected page size."				
+			3	Click the control to go to the previous page.	"The user is redirected to the previous page. 
+The number of rows on the page matches the selected page size. "				
+9034	Test Case	Ability to work with large data volumes (2000–3000 rows)				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the AWB Details View	"The page loads successfully without timeouts.
+Only the current page (according to selected page size) is loaded from the server.
+The system does not load all 2000–3000 records at once."				
+			2	Navigate through several pages using the paginator	"Each page is loaded separately from the server.
+The UI remains responsive during navigation. 
+No performance or out-of-memory issues occur."				
+9036	Test Case	Ability to see the corresponding error message if the request to load the AWB list fails with BE errors				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The list of the AWBs is displayed."				
+			2	Intercept/Mock the GET/logistics request for the AWB list and change the response status code to the 503 status.	"The request is sent with the 503 status code.
+The AWB list is not displayed.
+The corresponding error message is displayed on the page."				
+			3	Intercept/Mock the GET/logistics request for the AWB list and change the response status code to the 502 status.	"The request is sent with the 502 status code.
+The AWB list is not displayed.
+The corresponding error message is displayed on the page."				
+			4	Intercept/Mock the GET/logistics request for the AWB list and change the response status code to the 500 status.	"The request is sent with the 500 status code.
+The AWB list is not displayed.
+The corresponding error message is displayed on the page."				
+			5	Intercept/Mock the GET/logistics request for the AWB list and change the response status code to the 504 status.	"The request is sent with the 504 status code.
+The AWB list is not displayed.
+The corresponding error message is displayed on the page."				
+9037	Test Case	Ability to navigate across pages with AWB items within the selected pagination option via entering page number in the input				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Select any pagination option from the dropdown list.	"The corresponding option is selected.
+The appropriate number of the AWB items is displayed per one page.
+The number of pages navigator is changed correspondly."				
+			2	Enter any number of the page in the input.	"The user is redirected to the entered page.
+The number of the AWB items per page matches the selected pagination option.
+The number of the displayed per page AWB items near the pagination dropdown is changed relatively."				
+9038	Test Case	Ability to navigate across pages with AWB Details items within the selected pagination option via double arrows				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Select any pagination option from the dropdown list.	"The corresponding option is selected.
+The appropriate number of the AWB items is displayed per one page.
+The number of pages navigator is changed correspondly."				
+			2	Click the right double arrow.	"The user is redirected to the last page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."				
+			3	Click the left double arrow.	"The user is redirected to the first page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."				
+			4	Click several times the right single arrow.	"The user is redirected to the appropriate page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."				
+			5	Click the right double arrow.	"The user is redirected to the last page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly"				
+			6	Click several times the left single arrow.	"The user is redirected to the appropriate page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."				
+			7	Click the left double arrow.	"The user is redirected to the first page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."				
+9039	Test Case	Ability to be redirected to the first page if the user enters "0" in the page input				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Go to any page of the AWB Details	"The user is redirected to the corresponding page.
+The page number is changed correspondly."				
+			2	Enter "0" in the page input.	"The user is redirected to the first page.
+"0" is displayed in the page input."				

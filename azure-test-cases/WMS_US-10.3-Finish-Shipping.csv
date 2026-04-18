@@ -1,0 +1,240 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Area Path,Assigned To,State
+,Test Case,AC1 — Ability to verify Finish Shipping button is visible before any box is scanned,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / N boxes"".",,,,
+,,,3,"Verify the ""Finish Shipping"" button is visible at the bottom of the screen.","The ""Finish Shipping"" button is visible.
+The button is tappable.
+No boxes have been scanned yet.",,,,
+,Test Case,AC1 — Ability to verify Finish Shipping button is visible during partial scanning,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 5 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 5 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 2 out of 5 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 2 / 5 boxes"".",,,,
+,,,4,"Verify the ""Finish Shipping"" button is visible and tappable.","The ""Finish Shipping"" button is visible at the bottom of the screen.
+The button is tappable despite partial scan progress.",,,,
+,Test Case,AC1 — Ability to verify Finish Shipping button is visible after all boxes are scanned,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 3 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 3 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for all 3 boxes.,"All boxes are marked as Scanned.
+Progress shows: ""Pick Ticket: {SO Number} — 3 / 3 boxes"".",,,,
+,,,4,"Verify the ""Finish Shipping"" button is visible and tappable.","The ""Finish Shipping"" button is visible at the bottom of the screen.
+The button is tappable.",,,,
+,Test Case,AC1 — Ability to verify Finish Shipping button remains visible after scrolling the box list,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has many boxes (e.g. 20+).,"The box list is loaded.
+The list is scrollable.",,,,
+,,,3,Scroll down through the box list.,"The box list scrolls.
+The ""Finish Shipping"" button remains visible at the bottom of the screen.
+The button is not scrolled away or hidden.",,,,
+,Test Case,AC8 — Ability to see Connection Required modal when tapping Finish Shipping while offline,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes.,Some boxes are marked as Scanned.,,,,
+,,,4,Disconnect the device from the network.,"The banner ""You are offline"" is displayed.
+1 long beep.",,,,
+,,,5,"Tap the ""Finish Shipping"" button.","The system does NOT close the session.
+The modal is displayed:
+""Connection Required""
+""To finalize and end your session, you need to be online. Please restore your connection to sync your scans with the system.""
+The ""Got It"" button is displayed.",,,,
+,Test Case,AC8 — Ability to dismiss Connection Required modal and remain in session,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 4 boxes.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 2 out of 4 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 2 / 4 boxes"".",,,,
+,,,4,Disconnect the device from the network.,"The offline banner is displayed.",,,,
+,,,5,"Tap the ""Finish Shipping"" button.","The Connection Required modal is displayed.",,,,
+,,,6,"Tap the ""Got It"" button.","The modal closes.
+The operator remains on the Shipping screen.
+The session is still active.
+Progress still shows: ""Pick Ticket: {SO Number} — 2 / 4 boxes"".
+The 2 previously scanned boxes are still highlighted.",,,,
+,Test Case,AC8 — Ability to continue scanning offline after dismissing Connection Required modal,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for one box.,The box is marked as Scanned.,,,,
+,,,4,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,5,"Tap the ""Finish Shipping"" button.",The Connection Required modal is displayed.,,,,
+,,,6,"Tap the ""Got It"" button.",The modal closes.,,,,
+,,,7,Scan Farm Label and matching Shipping Label for another box while still offline.,"The scan is accepted.
+The scan event is stored in the local queue.
+1 short beep.
+The operator can continue scanning without interruption.",,,,
+,Test Case,AC8 — No possibility to close the session while offline,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,4,"Tap the ""Finish Shipping"" button.","The Connection Required modal is displayed.
+The session is NOT closed.
+No data is submitted to the backend.
+No green banner ""Shipping Finished"" is displayed.
+The screen does NOT return to Main Menu.",,,,
+,Test Case,AC8 — Ability to Finish Shipping after restoring connection,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes.,Some boxes are marked as Scanned.,,,,
+,,,4,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,5,"Tap the ""Finish Shipping"" button.",The Connection Required modal is displayed.,,,,
+,,,6,"Tap the ""Got It"" button.",The modal closes.,,,,
+,,,7,Restore the network connection.,"The device is back online.
+Queued scans are synced to backend.",,,,
+,,,8,"Tap the ""Finish Shipping"" button.","The confirmation dialog is displayed:
+""Finish Shipping?""
+""Current progress is saved. Are you sure you've scanned all boxes?""
+Two buttons: ""Finish Shipping"" and ""Continue Shipping"".",,,,
+,,,9,"Click the ""Finish Shipping"" button in the dialog.","The session is closed.
+All scanned boxes are submitted as Shipped_WH.
+The green banner ""Shipping Finished"" is displayed.
+The screen returns to Main Menu.",,,,
+,Test Case,AC10 — Ability to see sync success modal when reconnecting after offline scanning,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Disconnect the device from the network.,"The banner ""You are offline"" is displayed.
+1 long beep.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for 3 boxes while offline.,"All 3 scans are accepted and stored in the local queue.
+1 short beep per scan.",,,,
+,,,5,Restore the network connection.,"The system automatically sends all queued events to WMS backend in a batch.
+The modal is displayed:
+""You're online""
+""Scanned successfully — 3 boxes""
+The ""Got It"" button is displayed.",,,,
+,Test Case,AC10 — Ability to dismiss sync success modal and verify state,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 5 boxes.,"The box list is loaded.",,,,
+,,,3,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,4,Scan Farm Label and matching Shipping Label for 2 boxes while offline.,2 scans stored in local queue.,,,,
+,,,5,Restore the network connection.,"The sync success modal is displayed:
+""You're online""
+""Scanned successfully — 2 boxes""
+The ""Got It"" button is displayed.",,,,
+,,,6,"Tap the ""Got It"" button.","The modal closes.
+The Shipping screen is displayed.
+Progress shows the correct count including synced boxes.
+The synced boxes are highlighted with ""Shipped WH"" badge.",,,,
+,Test Case,AC10 — Ability to verify Shipped_WH counter is recalculated after sync,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Note the current Shipped_WH counter value for the AWB in AWB Summary.,The current counter value is recorded.,,,,
+,,,2,Open the Shipping screen on Zebra and scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,4,Scan Farm Label and matching Shipping Label for 2 boxes while offline.,2 scans stored in local queue.,,,,
+,,,5,Restore the network connection.,"Sync success modal is displayed.
+Tap ""Got It"".",,,,
+,,,6,Open AWB Summary and check the Shipped_WH counter.,"The Shipped_WH counter is incremented by 2 compared to the value noted in Step 1.
+The counter is recalculated based on Zebra Shipping scan events.",,,,
+,Test Case,AC10 — Ability to verify backend deduplicates events after sync,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device from the network.,Offline banner displayed.,,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box while offline.,The scan is stored in local queue.,,,,
+,,,4,Restore connectivity and allow sync to complete.,The sync success modal is displayed.,,,,
+,,,5,Verify in DB that the box has exactly one WH_SHIPPED_WAREHOUSE event.,"The backend deduplicates events by box barcode + session.
+Only one Shipped_WH status is recorded.
+Only one WH_SHIPPED_WAREHOUSE event exists in inventory_event table for this box in this session.",,,,
+,Test Case,AC10 — Ability to Finish Shipping after successful sync,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device from the network.,The offline banner is displayed.,,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes while offline.,Scans stored in local queue.,,,,
+,,,4,Restore the network connection.,"Sync success modal is displayed.
+Tap ""Got It"".",,,,
+,,,5,"Tap the ""Finish Shipping"" button.","The confirmation dialog is displayed.
+The operator can now finish the session normally.",,,,
+,,,6,"Click the ""Finish Shipping"" button in the dialog.","The session is closed.
+All scanned boxes are submitted as Shipped_WH.
+The green banner ""Shipping Finished"" is displayed.
+The screen returns to Main Menu.",,,,
+,Test Case,AC11 — Ability to see partial failure modal when some boxes fail to sync,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Disconnect the device from the network.,"The banner ""You are offline"" is displayed.
+1 long beep.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for 5 boxes while offline.,"All 5 scans are accepted and stored in the local queue.
+1 short beep per scan.",,,,
+,,,5,"Restore the network connection. Assume 3 boxes sync successfully and 2 boxes fail on the backend.","The system displays a modal:
+""You're online""
+""Scanned successfully — 3 boxes""
+""Failed to process — 2 boxes: {barcode} PT: {SO number} ...""
+The ""Got It"" button is displayed.",,,,
+,Test Case,AC11 — Ability to verify successfully synced boxes receive Shipped_WH status after partial failure,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device and scan 4 boxes offline.,4 scans stored in local queue.,,,,
+,,,3,"Restore connection. Assume 3 boxes succeed, 1 fails.","The partial failure modal is displayed:
+""Scanned successfully — 3 boxes""
+""Failed to process — 1 boxes: {barcode} PT: {SO number}""",,,,
+,,,4,"Tap the ""Got It"" button.",The modal closes.,,,,
+,,,5,Verify in DB the status of synced and failed boxes.,"The 3 successfully synced boxes have status Shipped_WH.
+The 1 failed box remains in Received_WH status.
+Rack Position is cleared only for the 3 successful boxes.
+WH_SHIPPED_WAREHOUSE event is recorded only for the 3 successful boxes.",,,,
+,Test Case,AC11 — Ability to verify failed boxes remain in Received_WH status,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device and scan 3 boxes offline.,3 scans stored in local queue.,,,,
+,,,3,"Restore connection. Assume 1 box succeeds, 2 boxes fail.","The partial failure modal is displayed:
+""Scanned successfully — 1 boxes""
+""Failed to process — 2 boxes: {barcode1} PT: {SO number}, {barcode2} PT: {SO number}""",,,,
+,,,4,Verify in DB.,"The 2 failed boxes remain in Received_WH status.
+Their Rack Position is NOT cleared.
+No WH_SHIPPED_WAREHOUSE event is created for the failed boxes.",,,,
+,Test Case,AC11 — Ability to re-scan failed boxes after partial sync failure,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device and scan 3 boxes offline.,3 scans stored in local queue.,,,,
+,,,3,"Restore connection. Assume 2 succeed, 1 fails.","The partial failure modal is displayed.",,,,
+,,,4,"Tap the ""Got It"" button.",The modal closes. The operator remains on the Shipping screen.,,,,
+,,,5,Scan Farm Label and matching Shipping Label for the failed box again.,"The box is accepted and processed.
+The box is marked as Scanned.
+1 short beep.
+The operator can investigate and re-scan failed boxes as needed.",,,,
+,Test Case,AC11 — Ability to verify partial failure modal shows correct barcode and PT details,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan Pick Ticket SO-555.,The Pick Ticket SO-555 is accepted.,,,,
+,,,2,Disconnect the device and scan boxes BOX-101 and BOX-102 offline.,2 scans stored in local queue.,,,,
+,,,3,Restore connection. Assume BOX-101 succeeds and BOX-102 fails.,"The partial failure modal displays:
+""You're online""
+""Scanned successfully — 1 boxes""
+""Failed to process — 1 boxes: BOX-102 PT: SO-555""
+The barcode and Pick Ticket number in the modal match the actual values.",,,,
+,Test Case,AC12 — Ability to see error message when backend fails on Finish Shipping,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes.,Some boxes are marked as Scanned.,,,,
+,,,4,"Tap the ""Finish Shipping"" button.",The confirmation dialog is displayed.,,,,
+,,,5,"Click the ""Finish Shipping"" button in the dialog. The backend returns an error.","The error message is displayed: ""Something went wrong. Please try again.""
+The session is NOT closed.
+The screen does NOT return to Main Menu.
+No green banner is displayed.",,,,
+,Test Case,AC12 — Ability to verify session data is not lost after backend error on finish,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 4 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 4 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 3 out of 4 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 3 / 4 boxes"".
+3 boxes are highlighted with ""Shipped WH"".",,,,
+,,,4,"Tap ""Finish Shipping"" and confirm. The backend returns an error.","The error message ""Something went wrong. Please try again."" is displayed.",,,,
+,,,5,Verify the session data is preserved.,"The operator remains on the Shipping screen.
+Progress still shows: ""Pick Ticket: {SO Number} — 3 / 4 boxes"".
+The 3 scanned boxes are still highlighted with ""Shipped WH"".
+The 1 unscanned box is still shown without highlight.
+No session data is lost.",,,,
+,Test Case,AC12 — Ability to retry Finish Shipping after backend error,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,The Pick Ticket is accepted.,,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes.,Some boxes are marked as Scanned.,,,,
+,,,4,"Tap ""Finish Shipping"" and confirm. The backend returns an error.","The error message ""Something went wrong. Please try again."" is displayed.",,,,
+,,,5,"Tap the ""Finish Shipping"" button again.",The confirmation dialog is displayed again.,,,,
+,,,6,"Click the ""Finish Shipping"" button in the dialog. The backend succeeds this time.","The session is closed.
+All scanned boxes are submitted as Shipped_WH.
+The green banner ""Shipping Finished"" is displayed.
+The screen returns to Main Menu.",,,,
+,Test Case,AC12 — Ability to continue scanning after backend error on finish,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 5 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 5 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 3 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 3 / 5 boxes"".",,,,
+,,,4,"Tap ""Finish Shipping"" and confirm. The backend returns an error.","The error message ""Something went wrong. Please try again."" is displayed.",,,,
+,,,5,Scan Farm Label and matching Shipping Label for the 4th box.,"The box is marked as Scanned.
+Progress shows: ""Pick Ticket: {SO Number} — 4 / 5 boxes"".
+1 short beep.
+The operator can continue scanning despite the prior backend error.",,,,

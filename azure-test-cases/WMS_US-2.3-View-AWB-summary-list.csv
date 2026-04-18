@@ -1,0 +1,178 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Area Path	Assigned To	State
+8959	Test Case	Ability to see the corresponding AWB list on the AWB Summary page				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is presented on the page.
+10 items are displayed on a single page by default.
+All fields are displayed as received and correspond to Figma mockups.
+The AWB list is sorted by Ship Date from the newest to the oldest."			
+8960	Test Case	Ability to sort the AWB list by the Ship Date from the oldest to the newest				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is presented on the page.
+The AWB list is sorted by Ship Date from the newest to the oldest."			
+			2	Click the sort icon inside the "Ship Date" column.	"The sequence AWB list is changed from the oldest Ship Date to the newest.
+There are no errors. "			
+8961	Test Case	Ability to see the first SO number and “+N” indicator if the received AWB has multiple Sales Orders				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The first SO number and “+N” indicator is displayed in the "SO number" column of the AWB that has multiple ones.
+
+"			
+8963	Test Case	Ability to see the full list of the SO numbers when the user clicks the “+N” indicator				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The first SO number and “+N” indicator is displayed in the "SO number" column of the AWB that has multiple ones.
+"			
+			2	Click the “+N” indicator near the corresponding SO number.	The full list of the SO numbers, that are hidden, is displayed. 			
+8964	Test Case	Ability to close the opened full list of the SO numbers via [x] button				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The first SO number and “+N” indicator is displayed in the "SO number" column of the AWB that has multiple ones."			
+			2	Click the “+N” indicator near the corresponding SO number.	The full list of the SO numbers is displayed. 			
+			3	Click the [x] button in the opened SO list.	"The SO list is closed.
+There are no errors."			
+8965	Test Case	Ability to scroll the AWB list horizontally				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The horizontal scroll is presented at the bottom of the page."			
+			2	Scroll the AWB list to the right/left.	"The AWB list is scrolled horizontally.
+All received data are visible."			
+8966	Test Case	Ability to see the list of the supporeted pagination options				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The "10 per page" option is selected by default in the pagination dropdown."			
+			2	Open the pagination dropdown.	"The pagination dropdown is open.The list of the following options is displayed:
+- 10 per page
+- 25 per page
+- 50 per page
+- 100 per page"			
+8967	Test Case	Ability to select the appropriate pagination option in the pagination dropdown				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The "10 per page" option is selected by default in the pagination dropdown.
+10 AWB items are displayed on the page."			
+			2	Open the pagination dropdown.	"The pagination dropdown is open.The list of the corresponding pagination options is displayed.
+The "10 per page" option is marked as selected."			
+			3	Select the "25 per page" option from the list.	"The "25 per page" option is marked as selected in the list.
+The pagination dropdown is closed.
+25 AWB items are displayed on the page."			
+			4	Select the "50 per page" option from the list.	"The "50 per page" option is marked as selected in the list.
+The pagination dropdown is closed.
+50 AWB items are displayed on the page."			
+			5	Select the "100 per page" option from the list.	"The "100 per page" option is marked as selected in the list.
+The pagination dropdown is closed.
+100 AWB items are displayed on the page."			
+8968	Test Case	Ability to navigate across pages with AWB items within the selected pagination option via right/left arrows				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The "10 per page" option is selected by default in the pagination dropdown.
+The first page from N is displayed in the number of pages navigator."			
+			2	Select any pagination option from the dropdown list.	"The corresponding option is selected.
+The appropriate number of the AWB items is displayed per one page.
+The number of pages navigator is changed correspondly."			
+			3	Click the right arrow in the navigator.	"The user is redirected to the next page.
+The number of pages is changed in the navigator correspondly.
+The number of the AWB items per page matches the selected pagination option.
+The number of the displayed per page AWB items near the pagination dropdown is changed relatively."			
+			4	Click the left arrow in the navigator.	"The user is redirected to the previous page.
+The number of pages is changed in the navigator correspondly.
+The number of the AWB items per page matches the selected pagination option.
+The number of the displayed per page AWB items near the pagination dropdown is changed relatively."			
+8969	Test Case	Ability to see the corresponding notification message in case there are no AWB items in the list				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Mock the request GET/awb/logistics?** to return an empty array.	The request is mocked.			
+			2	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The request GET/ligistics is sent with the 200 response status code. 
+An empty array is in the response body.
+The AWB list is not displayed.
+The notification message "No results found" is displayed on the page."			
+8970	Test Case	Ability to see the corresponding error message in case Atlas API to get AWB list is unavailable				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with valid credentials.	"The user is redirected to the AWB Summary page.
+The AWB list is displayed.
+"			
+			2	Itercept/Mock the request to get AWB list and change the response status code to 500.	"The request to get AWB list is sent with the 500 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong. Please, try again later or refresh page" is displayed."			
+			3	Itercept/Mock the request to get AWB list and change the response status code to 502.	"The request to get AWB list is sent with the 502 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong. Please, try again later or refresh page" is displayed."			
+			4	Itercept/Mock the request to get AWB list and change the response status code to 503.	"The request to get AWB list is sent with the 503 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong. Please, try again later or refresh page" is displayed."			
+			5	Itercept/Mock the request to get AWB list and change the response status code to 400.	"The request to get AWB list is sent with the 400 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong. Please, try again later or refresh page" is displayed."			
+			6	Itercept/Mock the request to get AWB list and change the response status code to 404.	"The request to get AWB list is sent with the 404 status code.
+The AWB list is not displayed.
+The error message "Smth went wrong. Please, try again later or refresh page" is displayed."			
+8971	Test Case	Ability to resend the GET/logistics requests when the user clicks the "Refresh" button in case Atlas API is unavailable				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Mock the request GET/awb/logistics?** with any BE error.	The request is mocked.			
+			2	Authorize with valid credentials.	"The user is redirected to the AWB Summary page.
+The AWB list is not displayed.
+The corresponding error message is displayed on the page.
+The "Refresh Page" button is displayed under the error message."			
+			3	Mock the request GET/awb/logistics?** with 200 Ok status code.	The request is mocked.			
+			4	Click the "Refresh Page" button.	"The GET/logistics requests is resent.
+The AWB list is displayed on the page.
+There are no errors."			
+8975	Test Case	Ability to navigate across pages with AWB items within the selected pagination option via entering page number in the input				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorize.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The "10 per page" option is selected by default in the pagination dropdown.
+The first page from N is displayed in the number of pages navigator."			
+			2	Select any pagination option from the dropdown list.	"The corresponding option is selected.
+The appropriate number of the AWB items is displayed per one page.
+The number of pages navigator is changed correspondly."			
+			3	Enter any number of the page in the input.	"The user is redirected to the entered page.
+The number of the AWB items per page matches the selected pagination option.
+The number of the displayed per page AWB items near the pagination dropdown is changed relatively."			
+8976	Test Case	Ability to navigate across pages with AWB items within the selected pagination option via double arrows				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize with any valid credentials.	"The user is authorized.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The "10 per page" option is selected by default in the pagination dropdown.
+The first page from N is displayed in the number of pages navigator."			
+			2	Select any pagination option from the dropdown list.	"The corresponding option is selected.
+The appropriate number of the AWB items is displayed per one page.
+The number of pages navigator is changed correspondly."			
+			3	Click the right double arrow.	"The user is redirected to the last page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+			4	Click the left double arrow.	"The user is redirected to the first page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+			5	Click several times the right single arrow.	"The user is redirected to the appropriate page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+			6	Click the right double arrow.	"The user is redirected to the last page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+			7	Click several times the left single arrow.	"The user is redirected to the appropriate page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+			8	Click the left double arrow.	"The user is redirected to the first page.
+The appropriate number of the AWB items is displayed per one page.
+The page number is changed correspondly."			
+8977	Test Case	Ability to be redirected to the first page if the user enters "0" in the page input				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WBS with any valid credentials.	"The user is authorize.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The first page from N is displayed in the page input."			
+			2	Go to any page of the AWB Summary.	"The user is redirected to the corresponding page.
+The page number is changed correspondly."			
+			3	Enter "0" in the page input.	"The user is redirected to the first page.
+"1" is displayed in the page input."			
+8978	Test Case	Ability to be redirected to the last page if the user enters the page number in the page input that is more than exist				WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WBS with any valid credentials.	"The user is authorize.
+The user is redirected to the AWB Summary page.
+The AWB list is displayed on the page.
+The first page from N is displayed in the page input."			
+			2	Go to any page of the AWB Summary.	"The user is redirected to the corresponding page.
+The page number is changed correspondly."			
+			3	Enter page number in the page input that is more than exist.	"The user is redirected to the last page.
+The last page number is displayed in the page input."			

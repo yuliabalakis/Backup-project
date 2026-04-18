@@ -1,0 +1,47 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9173	Test Case	Ability to edit a Warehouse				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Edit icon near the selected Warehouse.  	A Warehouse edit modal opens with a name field and Save, Cancel buttons.  				
+			2	Change the warehouse name to a valid value and click Save.  	The warehouse name is updated in the list and tree. The modal closes without errors.  				
+9174	Test Case	Ability to validate empty Warehouse name on edit				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open the Warehouse edit modal by clicking Edit.	The current warehouse name is shown in the name field.  				
+			2	Clear the name field and click Save.  	"A validation error for the required name is shown.
+The warehouse name is not changed.  "				
+9176	Test Case	Ability to rename a Warehouse inline with valid name				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click on the Warehouse name in the header.	The name switches to edit mode (text cursor appears, the name becomes an input).				
+			2	Replace the current name with a new valid value.	The new text is visible in the inline input. 				
+			3	Confirm the change.	"The inline input exits edit mode and shows the updated Warehouse name.
+The same updated name appears in the Warehouses list on the left "				
+9177	Test Case	Ability to show validation error for empty inline Warehouse name				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click on the Warehouse name in the header.	The name switches to edit mode (text cursor appears, the name becomes an input).				
+			2	Delete all characters so that the inline input becomes empty.  	The field displays an empty value. 				
+			3	Confirm the change.	"A toast notification appears at the bottom with text “Name is required. Please select another name”.
+The Warehouse name in the header and in the left list remains the previous non‑empty value.  "				
+9178	Test Case	Ability to deactivate a Warehouse				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Deactivate icon near the selected Warehouse.	A confirmation dialog with Deactivate and Cancel buttons appears.  				
+			2	Click Deactivate button in the dialog	The Warehouse status becomes Deactivated and it is unavailable for further operations but remains visible in the tree. 				
+9179	Test Case	Ability to cancel Warehouse deactivation				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Deactivate icon near the selected Warehouse.	A confirmation dialog with Deactivate and Cancel buttons appears.  				
+			2	Click Cancel button in the dialog	The dialog closes and the Warehouse remains Active.  				
+9180	Test Case	Ability to deactivate a Warehouse from header actions				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Deactivate icon near the header.	A confirmation dialog with Deactivate and Cancel buttons appears.  				
+			2	Click Deactivate button in the dialog	The Warehouse status becomes Deactivated and it is unavailable for further operations but remains visible in the tree.				
+9181	Test Case	Ability to edit a Zone				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click on the Zone name in the header.	The name switches to edit mode (text cursor appears, the name becomes an input).				
+			2	Replace the current name with a new valid value.	The new text is visible in the inline input. 				
+			3	Confirm the change.	"Inline edit mode closes and the Zone node shows the updated name.
+The updated Zone name is used consistently in the tree and any details panel."				
+9183	Test Case	Ability to validate empty Zone name on edit				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click on the Zone name in the header.	The name switches to edit mode (text cursor appears, the name becomes an input).				
+			2	Delete all characters so that the inline input becomes empty. 	The field displays an empty value. 				
+			3	Confirm the change.	"A toast notification appears at the bottom with text “Name is required. Please select another name”.
+The Zone name in the header and in the left list remains the previous non‑empty value"				
+9184	Test Case	Ability to deactivate a Zone				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Deactivate icon near the Zone.  	A confirmation dialog with Deactivate and Cancel buttons appears.   				
+			2	Click Deactivate button in the dialog.  	The Zone status becomes Deactivated and it is unavailable for further operations but remains visible in the tree. 				
+9185	Test Case	Ability to cancel Zone deactivation				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Deactivate icon near the zone.	A confirmation dialog with Deactivate and Cancel buttons appears.  				
+			2	Click Cancel button in the dialog	The dialog closes and the Zone remains Active.  				
+9187	Test Case	Ability to edit a Rack				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click Edit near the Rack.	A Rack edit modal opens with Rack name and fields    Columns, Rows, Rack Name/Locations Prefix, checkbox with Status, Button Apply. 				
+			2	Change Rack name or Columns/Rows ranges, keep Prefix unchanged, then click Apply button. 	"Rack name and ranges are updated.
+Existing Rack Positions and their identifiers remain unchanged.  "				

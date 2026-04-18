@@ -1,0 +1,185 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9083	Test Case	Ability to see the print hint when the user hover on the print icon				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Hover the cursor on the print icon in any AWB Number row.	The hint "Print Label" is displayed.				
+9084	Test Case	Ability to see the "Print Label" button is enabled when the user selects at least one row to print				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select at least one row from the table.	"The corresponding row is selected.
+The "Print Label" button is enabled.
+ "				
+9085	Test Case	Ability to print one row details via the print icon on the row				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select any row of the AWB details from the list.	"The corresponding row is selected.
+The "Print Label" button is enabled.
+ "				
+			4	Click the print icon on the selected row.	"The user is redirected to the label preview page.
+The appropriate label is printed:
+- MAWB + 4 last digits from the AWB number
+- R sign
+- Rosaprima 
+- 175 SW 7th Street, Suit 2301
+Miami, FL 31130
+- ROSAPRIMA
+- {product name}
+- (Space for detail of assorted boxes)
+- box barcode
+- box size
+- SO Number
+- barcode on the right (n/N)"				
+9086	Test Case	Ability to print a bulk details scope via the "Print Label" button				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB Number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select several rows of the AWB details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled.
+ "				
+			4	Click the "Print Label" button.	"The pop-up notification "Print label. Generating file" is displayed.
+The appropriate labels are printed:
+- MAWB + 4 last digits from the AWB number
+- R sign
+- Rosaprima 
+- 175 SW 7th Street, Suit 2301
+Miami, FL 31130
+- ROSAPRIMA
+- {product name}
+- (Space for detail of assorted boxes)
+- box barcode
+- box size
+- SO Number
+- barcode on the right (n/N)
+The number of the printed labels corresponds to the number of the selected rows."				
+9087	Test Case	Ability to print one row details via the "Print Label" button				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select any row of the AWB details from the list.	"The corresponding row is selected.
+The "Print Label" button is enabled.
+ "				
+			4	Click the "Print Label" button.	"The user is redircted to the page with the generated label.
+The appropriate label is generated.
+"				
+9088	Test Case	Ability to print only one row details via the print icon even when several ones are selected				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select several rows of the AWB details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled.
+ "				
+			4	Click the print icon on any row from selected ones.	"The pop-up notification "Print label. Generating file" is displayed.
+The only one appropriate label is printed.
+"				
+9089	Test Case	Ability to see the selection is cleared if the user navigates between the AWB Details pages				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB number from the list.	"The user is redirected to the AWB Details page.
+The corresponding AWB details are displayed in the table.
+The "Print Label" button is disabled."				
+			3	Select any rows of the AWB details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled.
+ "				
+			4	Go to the next page.	"The user is redirected to the next page.
+The corresponding AWB details are displayed in the table.The "Print Label" button is disabled."				
+			5	Select any rows of the AWB details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled.
+"				
+			6	Return to the previous page.	"The user is redirected to the previous page.
+The previous selection is cleared.The "Print Label" button is disabled."				
+			7	Return to the next page.	"The user is redirected to the next page.
+The previous selection is cleared."				
+9090	Test Case	Ability to print the full scope within one AWB number				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the print icon on any AWB number row.	"The user is redirected to the page with generating labels.
+The appropriate labels that correspond to all details of the selected AWB number are printed."				
+9092	Test Case	Ability to see the print selection is cleared when the user applies any filters				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Details page.	"The page is open.
+The details of the selected AWB number is displayed.
+The "Print Label" button is disabled."				
+			2	Select any rows with details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled."				
+			3	Click the "Filter" button.	"The filter panel is open.
+The appropriate filter accordions are displayed."				
+			4	Select any filter options.	"The appropriate options are selected.
+There are no errors."				
+			5	Click the "Apply Filters" button.	"The filter panel is closed.
+The selected filters are applied.
+The HAWB list is changed correspondingly to the applied filters.
+No one row is selected.
+The "Print Label" button is disabled.
+ "				
+			6	Remove all applied filters.	"All applied filters are removed.
+The full HAWB list is displayed.
+The previous print selection is cleared.
+The "Print Label" button is disabled."				
+			7	Select any rows with details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled."				
+			8	Enter any existing HAWB number in the "Filter by HAWD" input.	"The corresponding HAWB number is entered.
+The HAWB list is changed correspondingly.
+The "Print Label" button is disabled."				
+			9	Remove the entered HAWB number from the "Filter by HAWD" input.	"The corresponding HAWB number is removed.
+The full HAWB list is displayed.
+The "Print Label" button is disabled.
+The previous print selection is cleared."				
+9093	Test Case	Ability to see the print selection is cleared when the user applies any sorting				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Details page.	"The page is open.
+The details of the selected AWB number is displayed.
+The "Print Label" button is disabled."				
+			2	Select any rows with details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled."				
+			3	Apply sorting the HAWB list by the Truck Date.	"The sorting is applied.
+The HAWB list is sorted by the Truck Date asc.
+The "Print Label" button is disabled."				
+			4	Apply sorting by the Truck Date one more time.	"The sorting is applied.
+The HAWB list is sorted by the Truck Date desc.
+The "Print Label" button is disabled.
+The previous print selection is cleared."				
+			5	Apply sorting the HAWB list by the Arrival Date.	"The sorting is applied.
+The HAWB list is sorted by the Arrival Date asc.
+The "Print Label" button is disabled."				
+			6	Apply sorting by the Arrival Date one more time.	"The sorting is applied.
+The HAWB list is sorted by the Arrival Date desc.
+The "Print Label" button is disabled.
+The previous print selection is cleared."				
+			7	Apply sorting the HAWB list by the Suplier.	"The sorting is applied.
+The HAWB list is sorted by the Suplier.
+The "Print Label" button is disabled."				
+			8	Apply sorting by the Suplier one more time.	"The sorting is applied.
+The HAWB list is sorted by the Suplier.
+The "Print Label" button is disabled.
+The previous print selection is cleared."				
+9094	Test Case	Ability to see the corresponding error pop-up an attempt to print a label fails				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Details page.	"The page is open.
+The details of the selected AWB number is displayed.
+The "Print Label" button is disabled."				
+			2	Select any rows with details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled."				
+			3	Mock the request to print labels with some 4xx/5xx error.	The request is mocked with the appropriate error.				
+			4	Click the "Print Label" button.	"The request to print fails with the appropriate error.
+The printing is not executed.
+The error pop-up "Generation failed. Please try again later" is displayed."				
+9095	Test Case	Ability to close the error pop-up in case of the printing fails via the [x] button				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Details page.	"The page is open.
+The details of the selected AWB number is displayed.
+The "Print Label" button is disabled."				
+			2	Select any rows with details from the list.	"The corresponding rows are selected.
+The "Print Label" button is enabled."				
+			3	Mock the request to print labels with some 4xx/5xx error.	The request is mocked with the appropriate error.				
+			4	Click the "Print Label" button.	"The request to print fails with the appropriate error.
+The printing is not executed.
+The error pop-up "Generation failed. Please try again later" is displayed."				
+			5	Click the [x] button in the error pop-up.	The error pop-up is closed.				

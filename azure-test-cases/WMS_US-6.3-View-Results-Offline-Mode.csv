@@ -1,0 +1,223 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Area Path,Assigned To,State
+,Test Case,AC1 — Ability to see offline banner when device loses connectivity,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed. The device is online.,,,,
+,,,3,Simulate network disconnection (turn off Wi-Fi/mobile data).,The device loses network connectivity.,,,,
+,,,4,"Scan a rack or box barcode.","The offline banner is displayed on the screen.
+A long beep (1) is played.
+The scan is stored in the local queue.",,,,
+,Test Case,AC1 — Ability to verify long beep is played on offline scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan a box barcode.,"Exactly 1 long beep is played.
+The beep is clearly distinguishable from the standard scan beep.",,,,
+,Test Case,AC1 — Ability to store scans in local queue while offline,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan multiple boxes (e.g. 5 boxes).,"Each scan is stored in the local queue.
+The offline banner remains visible.
+A long beep is played for each scan.",,,,
+,,,5,Verify the local queue count.,The local queue contains exactly 5 scanned items.,,,,
+,Test Case,AC1 — No possibility to miss offline banner when scanning offline,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan a box barcode and observe the screen.,"The offline banner is prominently displayed.
+The banner does not disappear automatically.
+The banner remains visible as long as the device is offline.",,,,
+,Test Case,AC1 — Ability to verify offline banner disappears when connectivity is restored,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The offline banner is displayed.,,,,
+,,,4,Restore network connectivity (turn on Wi-Fi/mobile data).,The offline banner disappears from the screen.,,,,
+,Test Case,AC1 — Ability to verify scan works normally when device is online,,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page with active network connection.,The scanning page is displayed. The device is online.,,,,
+,,,3,Scan a box barcode.,"The scan is processed normally.
+No offline banner is displayed.
+No long beep is played.
+The scan is sent directly to the backend.",,,,
+,Test Case,AC2 — Ability to verify scan data structure contains all required fields,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan a box on a rack.,"The scan is stored in the local queue.
+The record contains:
+- Box barcode
+- Rack barcode
+- Timestamp
+- User ID
+- Session ID
+- Inventory Run ID",,,,
+,Test Case,AC2 — Ability to verify timestamp is recorded accurately,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Note the current time and scan a box barcode.,The scan record timestamp matches the actual time of scanning (within reasonable tolerance).,,,,
+,Test Case,AC2 — Ability to verify correct User ID and Session ID in scan records,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS as a specific user.,The user is authorized. The User ID is known.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed. A session is active.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan a box barcode.,"The scan record contains:
+- The correct User ID matching the logged-in user.
+- The correct Session ID matching the current session.",,,,
+,Test Case,AC2 — Ability to verify Inventory Run ID is stored in each scan record,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open a specific Inventory Run and navigate to the scanning page.,The scanning page is displayed for the selected Inventory Run.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan a box barcode.,The scan record contains the correct Inventory Run ID matching the currently open run.,,,,
+,Test Case,AC2 — No possibility to store a scan record with missing fields,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Navigate to the Inventory Run scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan multiple boxes and inspect all local queue records.,"Every record contains all 6 required fields.
+No record has any null or empty required field.",,,,
+,Test Case,AC3 — Ability to sync queued scans when connectivity is restored and Run is open,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline. The offline banner is displayed.,,,,
+,,,4,Scan several boxes (e.g. 3 boxes).,All 3 scans are stored in the local queue.,,,,
+,,,5,Restore network connectivity.,"The system automatically sends all queued scans to the backend.
+A summary modal is displayed: ""You're online. Scanned successfully — 3 boxes"".
+Successfully synced items are removed from the local queue.",,,,
+,Test Case,AC3 — Ability to verify summary modal displays correct count,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,Scan exactly 7 boxes.,All 7 scans are stored in the local queue.,,,,
+,,,5,Restore network connectivity.,"The summary modal displays: ""You're online. Scanned successfully — 7 boxes"".
+The count matches the exact number of successfully synced scans.",,,,
+,Test Case,AC3 — Ability to verify local queue is cleared after successful sync,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 5 boxes.,5 scans are in the local queue.,,,,
+,,,4,Restore network connectivity.,The sync completes successfully.,,,,
+,,,5,Verify the local queue.,The local queue is empty. All successfully synced items have been removed.,,,,
+,Test Case,AC3 — Ability to verify per-box results are received from backend,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan multiple boxes.,Scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity.,"The system receives per-box results from the backend.
+Each box has an individual success/failure status.",,,,
+,Test Case,AC3 — Ability to sync a single queued scan,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan exactly 1 box.,1 scan is stored in the local queue.,,,,
+,,,4,Restore network connectivity.,"The scan is synced to the backend.
+The summary modal displays: ""You're online. Scanned successfully — 1 boxes"".
+The local queue is cleared.",,,,
+,Test Case,AC4 — Ability to see rejection message when Inventory Run is closed,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan several boxes.,Scans are stored in the local queue.,,,,
+,,,4,"Close the Inventory Run from another device or admin panel while the device is still offline.",The Inventory Run status is changed to closed.,,,,
+,,,5,Restore network connectivity on the scanning device.,"The backend rejects the batch.
+The local queue is cleared.
+The device displays the message: ""Inventory run is closed. Your data is not stored.""",,,,
+,Test Case,AC4 — Ability to verify local queue is cleared after rejection,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 10 boxes.,10 scans are stored in the local queue.,,,,
+,,,4,Close the Inventory Run from another device.,The Inventory Run is closed.,,,,
+,,,5,Restore network connectivity.,"The rejection message is displayed.
+The local queue is completely cleared (0 items remaining).",,,,
+,Test Case,AC4 — No possibility to see success modal when Run is closed,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan boxes.,Scans are stored in the local queue.,,,,
+,,,4,Close the Inventory Run from another device.,The Inventory Run is closed.,,,,
+,,,5,Restore network connectivity.,"The success summary modal (""You're online. Scanned successfully..."") is NOT displayed.
+Only the rejection message is shown: ""Inventory run is closed. Your data is not stored.""",,,,
+,Test Case,AC5 — No possibility to persist any scans when Inventory Run is closed (Scenario B),,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 15 boxes.,15 scans are stored in the local queue.,,,,
+,,,4,Close the Inventory Run from another device.,The Inventory Run is closed.,,,,
+,,,5,Restore network connectivity.,"The backend rejects the entire batch.
+The rejection message is displayed.",,,,
+,,,6,Verify the backend data for this Inventory Run.,None of the 15 locally queued scans are persisted in the backend. The scan count in the backend has not changed.,,,,
+,Test Case,AC5 — No possibility to partially save scans when Run is closed,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 20 boxes.,20 scans are stored in the local queue.,,,,
+,,,4,Close the Inventory Run from another device.,The Inventory Run is closed.,,,,
+,,,5,Restore network connectivity.,The rejection message is displayed.,,,,
+,,,6,"Verify the backend: check that zero out of 20 scans were saved.","No partial save occurred.
+All 20 scans are rejected as a batch.
+The backend contains 0 new records from this offline session.",,,,
+,Test Case,AC5 — No possibility to persist scans via retry after Run is closed,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan boxes.,Scans are stored in the local queue.,,,,
+,,,4,Close the Inventory Run from another device.,The Inventory Run is closed.,,,,
+,,,5,Restore network connectivity.,The rejection message is displayed. The local queue is cleared.,,,,
+,,,6,Attempt to reconnect or refresh the page.,"No previously rejected scans are re-sent.
+The scans remain unpersisted in the backend.",,,,
+,Test Case,AC6 — Ability to see consolidated error screen for failed boxes,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,"Scan several boxes including some that will fail validation (e.g. duplicate barcodes, invalid data).",All scans are stored in the local queue.,,,,
+,,,5,Restore network connectivity.,"The sync is processed.
+A single consolidated error screen is displayed listing all failed barcodes with their failure reasons (e.g. duplicate, invalid data).
+No individual popups are shown per failed box.",,,,
+,Test Case,AC6 — No possibility to see individual popups for each failed box,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 5 boxes that will fail validation.,5 scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity.,"A single error screen is displayed (not 5 individual popups).
+All 5 failed barcodes are listed on one screen with their respective error reasons.",,,,
+,Test Case,AC6 — Ability to see error reasons for each failed barcode,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,"Scan boxes with different expected errors (1 duplicate, 1 invalid data).",Scans are stored in the local queue.,,,,
+,,,5,Restore network connectivity.,"The consolidated error screen shows:
+- Each failed barcode is listed.
+- Each barcode has a specific error reason (e.g. ""duplicate"", ""invalid data"").
+- Reasons are clearly associated with the correct barcode.",,,,
+,Test Case,AC6 — Ability to verify successful scans are processed alongside failed ones,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection.,The device is offline.,,,,
+,,,4,"Scan 5 boxes: 3 valid, 2 that will fail validation.",All 5 scans are stored in the local queue.,,,,
+,,,5,Restore network connectivity.,"The 3 valid scans are synced successfully.
+The error screen lists only the 2 failed barcodes with reasons.
+The summary reflects both successful and failed counts.",,,,
+,Test Case,AC7 — Ability to continue scanning after successful sync,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 3 boxes.,3 scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity.,"The sync completes successfully.
+The summary modal is displayed.",,,,
+,,,5,Dismiss the summary modal.,The scanning page is displayed.,,,,
+,,,6,Scan additional boxes while online.,"The new scans are processed normally.
+The app does not require restart.
+The operator continues within the same session.",,,,
+,Test Case,AC7 — No possibility that the app requires restart after sync,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan boxes.,Scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity.,The sync completes successfully.,,,,
+,,,5,Attempt to scan a new box.,"The scan is accepted and processed.
+No restart prompt or error is shown.
+The session ID remains the same as before the offline period.",,,,
+,Test Case,AC7 — Ability to go offline again after a successful sync and continue scanning,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and navigate to the scanning page.,The scanning page is displayed.,,,,
+,,,3,Simulate network disconnection and scan 2 boxes.,2 scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity.,The sync completes. The summary modal is displayed.,,,,
+,,,5,Dismiss the modal and simulate network disconnection again.,The device goes offline again. The offline banner is displayed.,,,,
+,,,6,Scan 3 more boxes.,"3 new scans are stored in the local queue.
+The previous sync data is not duplicated.
+The app functions correctly through multiple offline/online cycles.",,,,
+,Test Case,AC7 — Ability to verify session continuity after sync,,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Authorize in the WMS.,The user is authorized. There are no errors.,,,,
+,,,2,Open an active Inventory Run and note the session details.,The scanning page is displayed. Session ID is noted.,,,,
+,,,3,Simulate network disconnection and scan boxes.,Scans are stored in the local queue.,,,,
+,,,4,Restore network connectivity and wait for sync to complete.,The sync completes successfully.,,,,
+,,,5,Verify the session after sync.,"The session ID is the same as before the offline period.
+The user is still logged in as the same user.
+The Inventory Run context is preserved.",,,,

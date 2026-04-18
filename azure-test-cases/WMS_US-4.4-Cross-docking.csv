@@ -1,0 +1,188 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Area Path,Assigned To,State
+,Test Case,AC1 — Ability to see Move to Cross-docking modal when scanning a CrossDock box,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock in the system.,"The system detects the box is CrossDock.
+The ""Move to Cross-docking"" modal is displayed.
+The modal contains two buttons: ""Done"" and ""Cancel"".",,,,
+,Test Case,AC1 — Ability to verify the modal displays correct title and buttons,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.
+The modal title is ""Move to Cross-docking"".
+The ""Done"" button is displayed and tappable.
+The ""Cancel"" button is displayed and tappable.",,,,
+,Test Case,AC1 — No possibility to see Cross-docking modal for a non-CrossDock box,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is NOT configured as CrossDock.,"The box is received normally.
+No ""Move to Cross-docking"" modal is displayed.
+The standard receive flow proceeds.",,,,
+,Test Case,AC1 — Ability to see Cross-docking modal after previously scanning a non-CrossDock box,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is NOT configured as CrossDock.,The box is received normally. No modal is displayed.,,,,
+,,,3,Scan a box barcode that IS configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed with ""Done"" and ""Cancel"" buttons.
+The modal appears correctly regardless of previous non-CrossDock scans.",,,,
+,Test Case,AC2 — Ability to confirm Cross-dock by tapping Done,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The modal closes.
+The box is marked as CrossDock.
+The box status is set to Received_WH.
+The Cross-Dock badge is displayed on the box in the UI.
+2 beeps (success sound).",,,,
+,Test Case,AC2 — Ability to verify box status is Received_WH after confirming Cross-dock,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The modal closes.
+The box is confirmed as CrossDock.",,,,
+,,,4,Verify in DB the box status.,"The box status = Received_WH.
+The CrossDock flag is set to true for the box.
+The box is NOT assigned to any rack.",,,,
+,Test Case,AC2 — Ability to verify Cross-Dock badge is displayed after confirmation,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The modal closes.
+The Cross-Dock badge is visible on the box in the UI.
+The badge clearly distinguishes the box from non-CrossDock boxes.",,,,
+,Test Case,AC2 — Ability to verify success sound (2 beeps) on Cross-dock confirmation,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","Exactly 2 beeps are played (success sound).
+Not 1 short beep. Not a long beep.",,,,
+,Test Case,AC2 — Ability to continue scanning after confirming Cross-dock,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The modal closes.
+The box is confirmed as CrossDock.
+2 beeps.",,,,
+,,,4,Scan another box barcode (CrossDock or non-CrossDock).,"The system processes the next box correctly.
+The operator can continue scanning without interruption.
+The previous CrossDock confirmation does not affect subsequent scans.",,,,
+,Test Case,AC2 — No possibility to assign a confirmed CrossDock box to a rack,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The box is confirmed as CrossDock.
+Status = Received_WH.",,,,
+,,,4,Attempt to assign the CrossDock box to a rack via Put-away flow.,"The box is NOT eligible for Put-away.
+The system does not allow assigning a CrossDock box to a rack.
+The box is meant to be shipped out directly without rack placement.",,,,
+,Test Case,AC3 — Ability to cancel Cross-docking modal without any changes,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Cancel"" button.","The modal closes.
+No CrossDock flag is applied to the box.
+No status change is applied.
+No Cross-Dock badge is displayed.
+No success sound is played.",,,,
+,Test Case,AC3 — Ability to verify no status or flag changes after cancelling modal,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Cancel"" button.",The modal closes.,,,,
+,,,4,Verify in DB.,"The box does not have the CrossDock flag set.
+The box status is unchanged from its pre-scan state.
+No Cross-Dock related data was written.",,,,
+,Test Case,AC3 — Ability to re-scan the same CrossDock box after cancelling the modal,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Cancel"" button.",The modal closes. No changes applied.,,,,
+,,,4,Scan the same CrossDock box barcode again.,"The ""Move to Cross-docking"" modal is displayed again.
+The operator can choose Done or Cancel.
+The previous cancellation does not prevent the modal from appearing again.",,,,
+,Test Case,AC3 — Ability to scan a different box after cancelling the Cross-dock modal,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Cancel"" button.",The modal closes. No changes applied.,,,,
+,,,4,Scan a different box barcode.,"The system processes the next box normally.
+If the new box is CrossDock — the modal appears again.
+If the new box is non-CrossDock — standard receive flow proceeds.
+The cancellation of the previous modal does not affect subsequent scanning.",,,,
+,Test Case,AC4 — Ability to cancel Cross-dock and make box eligible for Put-away,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,2,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,3,"Tap the ""Done"" button.","The box is confirmed as CrossDock.
+Status = Received_WH.
+Cross-Dock badge is displayed.",,,,
+,,,4,Cancel the cross-dock for the box (via the cross-dock cancellation flow).,"The CrossDock flag is removed from the box.
+The box becomes eligible for Put-away.
+The Cross-Dock badge is no longer displayed.
+The box status remains Received_WH.",,,,
+,Test Case,AC4 — Ability to assign a cancelled CrossDock box to a rack,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock (scan box → tap Done).,"The box is confirmed as CrossDock.
+Status = Received_WH.",,,,
+,,,2,Cancel the cross-dock for the box.,The CrossDock flag is removed. The box is eligible for Put-away.,,,,
+,,,3,Open the Put-away flow and scan the box.,"The box is accepted in the Put-away flow.
+The box can be assigned to a rack (US 4.3 Put-away process).",,,,
+,,,4,Assign the box to a rack.,"The box is assigned to the rack.
+The Rack Position is recorded in WMS.
+The box follows the normal warehouse flow.",,,,
+,Test Case,AC4 — Ability to verify CrossDock flag is removed after cancellation,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock (scan box → tap Done).,"The box is confirmed as CrossDock.
+Status = Received_WH.",,,,
+,,,2,Cancel the cross-dock for the box.,The cross-dock is cancelled.,,,,
+,,,3,Verify in DB.,"The CrossDock flag is set to false (or removed) for the box.
+The box status remains Received_WH.
+The box has no Rack Position assigned yet.
+The box is eligible for the standard Put-away flow.",,,,
+,Test Case,AC4 — No possibility to ship a box after CrossDock cancellation without completing Put-away first,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock (scan box → tap Done).,"The box is confirmed as CrossDock.",,,,
+,,,2,Cancel the cross-dock for the box.,"The CrossDock flag is removed.
+The box is eligible for Put-away.",,,,
+,,,3,Verify the box follows normal warehouse flow.,"The box must go through the standard Put-away process before shipping.
+The box behaves the same as any non-CrossDock received box.",,,,
+,Test Case,AC5 — Ability to ship a CrossDock box in the Shipping flow,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock on the Receive screen (scan box → tap Done).,"The box is confirmed as CrossDock.
+Status = Received_WH.
+Cross-Dock badge is displayed.",,,,
+,,,2,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,3,Scan a valid Pick Ticket barcode that includes the CrossDock box.,"The Pick Ticket is accepted.
+The box list is loaded.
+The CrossDock box is visible in the list.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for the CrossDock box.,"The box is marked as Scanned.
+The scanned counter increments.
+1 short beep.
+Toast notification: ""Box {barcode} assigned to shipping"".",,,,
+,,,5,"Complete the shipping flow (Finish Shipping → confirm).","The session is closed.
+The box status changes to Shipped_WH.",,,,
+,Test Case,AC5 — Ability to verify CrossDock box status is Shipped_WH after shipping,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock on the Receive screen (scan box → tap Done).,"The box is confirmed as CrossDock.
+Status = Received_WH.",,,,
+,,,2,Complete the shipping flow for the CrossDock box (Shipping screen → scan → Finish Shipping).,"The shipping flow completes successfully.",,,,
+,,,3,Verify in DB.,"The box status = Shipped_WH.
+The CrossDock flag remains true.
+The WH_SHIPPED_WAREHOUSE event is recorded in inventory_event table.
+Timestamp and operator login are recorded in Box History.
+The box was shipped without ever being assigned to a rack.",,,,
+,Test Case,AC5 — Ability to ship a CrossDock box without rack assignment,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Confirm a box as CrossDock on the Receive screen (scan box → tap Done).,"The box is confirmed as CrossDock.
+Status = Received_WH.
+No Rack Position assigned.",,,,
+,,,2,Verify in DB the box has no Rack Position.,The Rack Position is empty/null for the box.,,,,
+,,,3,Complete the shipping flow for the CrossDock box.,The shipping flow completes successfully.,,,,
+,,,4,Verify in DB after shipping.,"The box status = Shipped_WH.
+The box was never assigned to a rack during its lifecycle.
+The cross-dock flow bypasses the Put-away step entirely.",,,,
+,Test Case,AC6 — Ability to verify Received_WH counter increases after CrossDock confirmation,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Note the current Received_WH counter value for the corresponding AWB in AWB Summary.,The current Received_WH counter value is recorded.,,,,
+,,,2,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,3,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,4,"Tap the ""Done"" button.","The box is confirmed as CrossDock.
+Status = Received_WH.
+2 beeps.",,,,
+,,,5,Open AWB Summary and check the Received_WH counter.,"The Received_WH counter is incremented by 1 compared to the value noted in Step 1.",,,,
+,Test Case,AC6 — Ability to verify Received_WH counter does NOT increase when CrossDock modal is cancelled,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Note the current Received_WH counter value for the corresponding AWB in AWB Summary.,The current Received_WH counter value is recorded.,,,,
+,,,2,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,3,Scan a box barcode that is configured as CrossDock.,"The ""Move to Cross-docking"" modal is displayed.",,,,
+,,,4,"Tap the ""Cancel"" button.","The modal closes.
+No changes applied.",,,,
+,,,5,Open AWB Summary and check the Received_WH counter.,"The Received_WH counter remains the same as the value noted in Step 1.
+No increment occurred because cross-dock was not confirmed.",,,,
+,Test Case,AC6 — Ability to verify Received_WH counter increases correctly for multiple CrossDock boxes,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Note the current Received_WH counter value for the corresponding AWB in AWB Summary.,The current Received_WH counter value is recorded.,,,,
+,,,2,Open the Receive screen on Zebra.,The Receive screen is open.,,,,
+,,,3,"Scan a CrossDock box and tap ""Done"".","The box is confirmed as CrossDock.
+2 beeps.",,,,
+,,,4,"Scan a second CrossDock box and tap ""Done"".","The second box is confirmed as CrossDock.
+2 beeps.",,,,
+,,,5,"Scan a third CrossDock box and tap ""Done"".","The third box is confirmed as CrossDock.
+2 beeps.",,,,
+,,,6,Open AWB Summary and check the Received_WH counter.,"The Received_WH counter is incremented by 3 compared to the value noted in Step 1.
+Each confirmed CrossDock box contributed exactly 1 to the counter.",,,,

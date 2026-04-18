@@ -1,0 +1,49 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9004	Test Case	Ability to generate the CSV file based on the full AWB list via the Export button				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the Export button.	"The CSV file is generated.
+There are no errors."				
+			3	Open the generated CSV file.	"The file is open.
+The file includes all information related to the full AWB list:
+- includes all field with the appropriate values as in the full AWB list
+- uses UTF-8
+- uses comma as delimeter
+- includes yyyy-mm-dd date format"				
+9005	Test Case	Ability to generate the CSV file based on the filtered AWB list via the Export button				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Apply any filters to the AWB list.	"The appropriate filters are applied.
+The AWB list is changed correspondingly."				
+			3	Click the Export button.	"The CSV file is generated.
+There are no errors."				
+			4	Open the generated CSV file.	"The file is open.
+The file includes all information related to the filtered AWB list:
+- includes all field with the appropriate values as in the filtered AWB list
+- uses UTF-8
+- uses comma as delimeter
+- includes yyyy-mm-dd date format"				
+9006	Test Case	Ability to see the corresponding error pop-up if the total number of records exceeds 5,000				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the Export button.	"The export is blocked.
+The CSV file is not generated.
+The error pop-up "Export is limited to 5,000 items. Please use filters to reduce the selection." is displayed."				
+9007	Test Case	Ability to close the error pop-up that appears in case the total number of records exceeds 5,000				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the Export button.	"The export is blocked.
+The CSV file is not generated.
+The error pop-up "Export is limited to 5,000 items. Please use filters to reduce the selection." is displayed."				
+			3	Click the [x] button in the error pop-up.	The error pop-up is closed.				
+9008	Test Case	Ability successfully to generate the CSV file if the total number of records doesn't exceeds 5,000				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Create 4999 AWB items.	The corresponding number of AWB items is created.				
+			2	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			3	Click the Export button.	"The request GET/awb/export is sent with 200 response status code.
+The CSV file is generated with the details for 4999 items."				
+			4	Create one more AWB item (5000 in total).	The additional item is created.				
+			5	Refresh the AWB Summary page to update the AWB list.	"The page is refreshed.
+The AWB list is updated."				
+			6	Click the Export button.	"The request GET/awb/export is sent with 200 response status code.
+The CSV file is generated with the details for 5000 items."				

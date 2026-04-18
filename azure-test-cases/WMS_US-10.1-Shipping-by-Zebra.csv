@@ -1,0 +1,289 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Area Path,Assigned To,State
+,Test Case,AC1 — Ability to open the Shipping screen from Main Menu,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Main Menu on the Zebra device.,"The Main Menu is displayed.
+The ""Ship"" button is presented.",,,,
+,,,2,"Tap the ""Ship"" button.","The Shipping screen is opened.
+Three input fields are displayed:
+""Scan or Enter Pick Ticket""
+""Scan or Enter Farm Label""
+""Scan or Enter Shipping Label""
+The ""Finish Shipping"" button is presented.",,,,
+,Test Case,AC1 — Ability to verify all three input fields are present and empty on initial load,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra from Main Menu.,The Shipping screen is opened.,,,,
+,,,2,"Verify the ""Scan or Enter Pick Ticket"" input field is displayed.","The ""Scan or Enter Pick Ticket"" input field is present, empty, and editable.",,,,
+,,,3,"Verify the ""Scan or Enter Farm Label"" input field is displayed.","The ""Scan or Enter Farm Label"" input field is present and empty.",,,,
+,,,4,"Verify the ""Scan or Enter Shipping Label"" input field is displayed.","The ""Scan or Enter Shipping Label"" input field is present and empty.",,,,
+,,,5,"Verify the ""Finish Shipping"" button is displayed.","The ""Finish Shipping"" button is presented on the screen.",,,,
+,Test Case,AC1 — Ability to verify the Shipping screen has no pre-loaded data on fresh open,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra from Main Menu.,The Shipping screen is opened.,,,,
+,,,2,Verify no Pick Ticket is pre-loaded.,"No progress indicator is displayed.
+No box list is displayed.
+All three input fields are empty.",,,,
+,Test Case,AC2 — Ability to scan a valid Pick Ticket barcode successfully,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+Three input fields are displayed.",,,,
+,,,2,Scan a valid Pick Ticket barcode (SO number) that has associated boxes.,"The Pick Ticket is accepted.
+The system loads all boxes associated with this Sales Order.
+The progress indicator is displayed in format: ""Pick Ticket: {SO Number} — 0 / N boxes"".
+The list of expected boxes for this Pick Ticket is displayed below.
+1 short beep.",,,,
+,Test Case,AC2 — Ability to verify progress indicator format after Pick Ticket scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (e.g. SO-12345) that has 5 associated boxes.,"The progress indicator displays exactly: ""Pick Ticket: SO-12345 — 0 / 5 boxes"".
+The SO number in the indicator matches the scanned barcode.
+The total count N matches the actual number of boxes in the Sales Order.",,,,
+,Test Case,AC2 — Ability to verify the complete box list is loaded after Pick Ticket scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Prepare a Sales Order with a known number of boxes (e.g. 4 boxes) in the system.,The Sales Order with 4 boxes exists in WMS.,,,,
+,,,2,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,3,Scan the Pick Ticket barcode for the prepared Sales Order.,"The system loads all 4 boxes.
+The progress indicator shows: ""Pick Ticket: {SO Number} — 0 / 4 boxes"".
+Exactly 4 boxes are displayed in the list.
+Each box in the list matches the boxes from the Sales Order.",,,,
+,Test Case,AC2 — No possibility to load boxes when scanning an invalid Pick Ticket format,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,"Scan a barcode with an invalid Pick Ticket format (random string, partial SO number).","The system does not load any boxes.
+No progress indicator is displayed.
+The appropriate error message is displayed.
+2 beeps.",,,,
+,Test Case,AC2 — Ability to manually enter a valid Pick Ticket and load boxes (AC7 combined),,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Manually type a valid Pick Ticket number (SO number) in the Pick Ticket input field.,"The system applies the same validation as for barcode scan.
+The system loads all boxes associated with this Sales Order.
+The progress indicator is displayed: ""Pick Ticket: {SO Number} — 0 / N boxes"".
+The list of expected boxes for this Pick Ticket is displayed.",,,,
+,Test Case,AC3 — Ability to verify each box in the list shows its barcode,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has multiple boxes.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Review each item in the box list.,"Each box in the list shows its barcode.
+All barcodes match the expected box barcodes from the Sales Order.
+No box is missing from the list.",,,,
+,Test Case,AC3 — Ability to verify not-yet-scanned boxes are shown without highlight,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has multiple boxes.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Verify the visual state of all boxes in the list before any box scanning.,"All boxes are shown without highlight.
+No ""Shipped WH"" badge is displayed on any box.
+All boxes appear in the default/unscanned visual state.",,,,
+,Test Case,AC4 — Ability to verify Pick Ticket field is locked after successful scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+The Pick Ticket input field is editable.",,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.
+The progress indicator is displayed.",,,,
+,,,3,Try to tap on the Pick Ticket input field to edit it.,"The Pick Ticket field is locked.
+The field does not accept input.
+The operator cannot modify or clear the Pick Ticket value.",,,,
+,,,4,Try to clear the Pick Ticket field manually.,"The Pick Ticket field remains locked with the scanned value.
+The field cannot be changed mid-session.",,,,
+,Test Case,AC4 — Ability to verify Farm Label and Shipping Label fields remain editable while Pick Ticket is locked,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,The Pick Ticket is accepted and locked.,,,,
+,,,3,Tap on the Farm Label input field.,The Farm Label input field is editable and accepts input.,,,,
+,,,4,Tap on the Shipping Label input field.,The Shipping Label input field is editable and accepts input.,,,,
+,,,5,Verify the operator can only interact with Farm Label and Shipping Label.,"The Pick Ticket field remains locked.
+The Farm Label and Shipping Label fields are fully interactive.",,,,
+,Test Case,AC4 — No possibility to change Pick Ticket by typing in the locked field,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (SO-111).,"The Pick Ticket SO-111 is accepted.
+The field is locked.",,,,
+,,,3,Try to type a different SO number directly into the locked Pick Ticket field.,"The field does not accept any keyboard input.
+The displayed value remains SO-111.
+No changes occur to the loaded box list.",,,,
+,Test Case,AC5 — Ability to switch to another Pick Ticket by scanning a new barcode,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (SO-100).,"The Pick Ticket SO-100 is accepted.
+The box list for SO-100 is loaded.
+Progress shows: ""Pick Ticket: SO-100 — 0 / N boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for one box in SO-100.,"The box is marked as Scanned.
+Progress shows: ""Pick Ticket: SO-100 — 1 / N boxes"".
+1 short beep.",,,,
+,,,4,Scan a different valid Pick Ticket barcode (SO-200).,"The system saves the current session progress for SO-100.
+The system loads the new Pick Ticket SO-200.
+The progress indicator updates to: ""Pick Ticket: SO-200 — 0 / M boxes"".
+The box list for SO-200 is displayed.",,,,
+,Test Case,AC5 — Ability to verify session progress is saved when switching Pick Tickets,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (SO-100) that has 3 boxes.,"The box list for SO-100 is loaded.
+Progress shows: ""Pick Ticket: SO-100 — 0 / 3 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 2 out of 3 boxes.,"Progress shows: ""Pick Ticket: SO-100 — 2 / 3 boxes"".
+2 boxes are highlighted with ""Shipped WH"".",,,,
+,,,4,Scan a different valid Pick Ticket barcode (SO-200).,"The system switches to SO-200.
+The progress indicator updates for SO-200.",,,,
+,,,5,Scan the Pick Ticket barcode SO-100 again to switch back.,"The system loads SO-100 again.
+The progress shows: ""Pick Ticket: SO-100 — 2 / 3 boxes"".
+The 2 previously scanned boxes are still highlighted with ""Shipped WH"".
+The 1 unscanned box is shown without highlight.",,,,
+,Test Case,AC5 — Ability to verify progress indicator updates correctly when switching Pick Tickets,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan Pick Ticket SO-100 (has 5 boxes).,"Progress shows: ""Pick Ticket: SO-100 — 0 / 5 boxes"".",,,,
+,,,3,Scan 3 boxes for SO-100.,"Progress shows: ""Pick Ticket: SO-100 — 3 / 5 boxes"".",,,,
+,,,4,Scan Pick Ticket SO-200 (has 2 boxes).,"Progress indicator updates to: ""Pick Ticket: SO-200 — 0 / 2 boxes"".
+The SO number, scanned count, and total count all reflect the new Pick Ticket.",,,,
+,,,5,Scan 1 box for SO-200.,"Progress shows: ""Pick Ticket: SO-200 — 1 / 2 boxes"".",,,,
+,Test Case,AC5 — No possibility to lose scan data when switching between multiple Pick Tickets,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan Pick Ticket SO-100 and scan 2 boxes.,2 boxes are scanned for SO-100.,,,,
+,,,3,Switch to Pick Ticket SO-200 and scan 1 box.,1 box is scanned for SO-200.,,,,
+,,,4,Switch to Pick Ticket SO-300 and scan 3 boxes.,3 boxes are scanned for SO-300.,,,,
+,,,5,Switch back to SO-100.,"Progress shows 2 scanned boxes for SO-100.
+All 2 previously scanned boxes are still highlighted.",,,,
+,,,6,Switch back to SO-200.,"Progress shows 1 scanned box for SO-200.
+The previously scanned box is still highlighted.",,,,
+,,,7,Switch back to SO-300.,"Progress shows 3 scanned boxes for SO-300.
+All 3 previously scanned boxes are still highlighted.
+No scan data was lost during any switch.",,,,
+,Test Case,AC6 — Ability to see Pick Ticket not found error when scanning non-existent SO,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+Three input fields are displayed.",,,,
+,,,2,Scan a Pick Ticket barcode with an SO number that does not exist in WMS.,"The error message ""Pick Ticket not found"" is displayed.
+No box list is loaded.
+No progress indicator is displayed.
+2 beeps.",,,,
+,Test Case,AC6 — Ability to retry scanning after Pick Ticket not found error,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a Pick Ticket barcode that does not exist in WMS.,"The error message ""Pick Ticket not found"" is displayed.
+2 beeps.",,,,
+,,,3,"Scan a different, valid Pick Ticket barcode.","The error message disappears.
+The system loads all boxes associated with the valid Sales Order.
+The progress indicator is displayed: ""Pick Ticket: {SO Number} — 0 / N boxes"".
+The box list is displayed.
+1 short beep.",,,,
+,Test Case,AC6 — Ability to see Pick Ticket not found error when manually entering non-existent SO,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Manually type a Pick Ticket number that does not exist in WMS.,"The error message ""Pick Ticket not found"" is displayed.
+No box list is loaded.
+No progress indicator is displayed.
+The operator can try entering again.
+2 beeps.",,,,
+,Test Case,AC6 — No possibility to load boxes with a non-existent Pick Ticket,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a Pick Ticket barcode that does not exist in WMS.,"The error ""Pick Ticket not found"" is displayed.",,,,
+,,,3,Verify no data is loaded on the screen.,"The Pick Ticket field is not locked.
+No progress indicator is shown.
+No box list is displayed.
+The Farm Label and Shipping Label fields remain empty.
+The screen remains in the initial state, ready for a new scan.",,,,
+,Test Case,AC7 — Ability to manually enter a valid Pick Ticket with same behavior as scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Manually type a valid Pick Ticket number (SO number) in the Pick Ticket input.,"The system applies the same validation as for a barcode scan.
+The system loads all boxes associated with this Sales Order.
+The progress indicator is displayed: ""Pick Ticket: {SO Number} — 0 / N boxes"".
+The list of expected boxes is displayed.",,,,
+,,,3,Verify the Pick Ticket field is locked after manual entry.,"The Pick Ticket field is locked and cannot be changed.
+The behavior is identical to scanning a barcode.",,,,
+,Test Case,AC7 — Ability to manually enter a non-existent Pick Ticket and see the same error as scan,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Manually type a Pick Ticket number that does not exist in WMS.,"The error message ""Pick Ticket not found"" is displayed.
+The behavior is identical to scanning a non-existent barcode.
+2 beeps.",,,,
+,Test Case,Finish Shipping — Ability to finish the session with all boxes scanned,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for all boxes in the Pick Ticket.,"All boxes are marked as Scanned.
+Progress shows: ""Pick Ticket: {SO Number} — N / N boxes"".",,,,
+,,,4,"Tap the ""Finish Shipping"" button.","The confirmation dialog is displayed:
+""Finish Shipping?""
+""Current progress is saved. Are you sure you've scanned all boxes?""
+Two buttons: ""Finish Shipping"" and ""Continue Shipping"".",,,,
+,,,5,"Click the ""Finish Shipping"" button in the dialog.","The dialog is closed.
+All scanned boxes are submitted to WMS backend as Shipped_WH.
+The screen returns to Main Menu.
+The green banner ""Shipping Finished"" is displayed.",,,,
+,,,6,Verify in DB.,"All boxes have Shipped_WH status.
+The Rack Position is cleared for all scanned boxes.
+The WH_SHIPPED_WAREHOUSE event is recorded in inventory_event table for each box.
+Shipping time and user login are recorded in Box History.",,,,
+,Test Case,Finish Shipping — Ability to continue the session from the confirmation dialog,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for some boxes.,Some boxes are marked as Scanned.,,,,
+,,,4,"Tap the ""Finish Shipping"" button.","The confirmation dialog is displayed:
+""Finish Shipping?""
+""Current progress is saved. Are you sure you've scanned all boxes?""
+Two buttons: ""Finish Shipping"" and ""Continue Shipping"".",,,,
+,,,5,"Click the ""Continue Shipping"" button in the dialog.","The dialog is closed.
+The operator stays on the Shipping screen.
+All previously scanned boxes remain marked as Scanned.
+The session resumes.
+The operator can continue scanning remaining boxes.",,,,
+,Test Case,Finish Shipping — Ability to finish the session with partial progress,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 5 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 5 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for only 2 out of 5 boxes.,"2 boxes are marked as Scanned.
+Progress shows: ""Pick Ticket: {SO Number} — 2 / 5 boxes"".",,,,
+,,,4,"Tap the ""Finish Shipping"" button.",The confirmation dialog is displayed.,,,,
+,,,5,"Click the ""Finish Shipping"" button in the dialog.","The dialog is closed.
+Only the 2 scanned boxes are submitted as Shipped_WH.
+The 3 unscanned boxes remain in Received_WH status.
+The screen returns to Main Menu.
+The green banner ""Shipping Finished"" is displayed.",,,,
+,,,6,Verify in DB.,"Only scanned boxes have Shipped_WH status.
+Unscanned boxes remain in Received_WH status.
+Rack Position is cleared only for scanned boxes.",,,,
+,Test Case,DB/Backend — Ability to verify Rack Position is cleared after successful scan,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box that has a Rack Position assigned in WMS.,"The box is marked as Scanned.
+Toast notification: ""Box {barcode} assigned to shipping"".
+1 short beep.",,,,
+,,,4,Verify in DB that the Rack Position is cleared for the scanned box.,"The Rack Position for the box is cleared in WMS (box is no longer on a rack — it is outbound).
+The WH_SHIPPED_WAREHOUSE event is recorded in inventory_event table with correct timestamp and user login.",,,,
+,Test Case,DB/Backend — Ability to verify Shipped_WH counter increments in AWB Summary,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Note the current Shipped_WH counter value for the corresponding AWB in AWB Summary.,The current Shipped_WH counter value is recorded.,,,,
+,,,2,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,3,Scan a valid Pick Ticket barcode.,The Pick Ticket is accepted.,,,,
+,,,4,Scan Farm Label and matching Shipping Label for one box.,"The box is marked as Scanned.
+1 short beep.",,,,
+,,,5,Open AWB Summary in the web application and check the Shipped_WH counter.,"The Shipped_WH counter is incremented by 1 compared to the value noted in Step 1.
+The shipping time and user login are displayed in the Box History view.",,,,
+,Test Case,Offline — Ability to continue scanning when device loses connectivity,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Disconnect the device from the network.,"The banner ""You are offline"" is displayed.
+1 long beep.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for a box while offline.,"The scan is accepted.
+The scan event is stored in the local queue on the Zebra device.
+1 short beep.",,,,
+,,,5,Verify the scan list shows only locally scanned boxes.,"The scan list shows only boxes scanned by the current user in the current session.
+No data from backend for other operators is updated.
+Expected box count from backend is not updated while offline.",,,,
+,Test Case,Offline — Ability to sync queued scans when connectivity is restored,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device from the network.,"The banner ""You are offline"" is displayed.
+1 long beep.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for 3 boxes while offline.,"All 3 scans are accepted and stored in the local queue.
+1 short beep per scan.",,,,
+,,,4,Restore the network connection.,"The system sends all 3 queued scans to the WMS backend.
+Backend deduplicates scan events (idempotency by box barcode + session).
+UI updates with final backend-confirmed data.
+Shipped_WH counter is recalculated after sync.
+1 short beep.",,,,
+,Test Case,Offline — Ability to verify scan idempotency on duplicate submission after sync,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device from the network.,Offline banner displayed.,,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box while offline.,The scan is stored in local queue.,,,,
+,,,4,Restore connectivity and allow sync to complete.,The queued scan is sent to backend.,,,,
+,,,5,Verify in DB that duplicate submission does not cause double increment.,"The Shipped_WH counter is incremented only once for the box.
+Backend correctly deduplicates scan events by box barcode + session.
+No double Shipped_WH increment occurs.",,,,
+,Test Case,Sound — Ability to verify correct sound for connection lost,,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Disconnect the device from the network.,"1 long beep is played.
+The offline banner is displayed.",,,,
+,Test Case,Sound — Ability to verify correct sound for sync success,,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,"Open the Shipping screen, go offline, and scan some boxes.",Scans stored in local queue.,,,,
+,,,2,Restore the network connection.,1 short beep is played on successful sync.,,,,
+,Test Case,Performance — Ability to verify scan response time is under 300ms,,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen and scan a valid Pick Ticket.,The Pick Ticket is accepted.,,,,
+,,,2,Scan a Farm Label barcode.,"The response time is less than 300 ms.
+The UI does not block.",,,,
+,,,3,Scan a Shipping Label barcode.,"The response time is less than 300 ms.
+The UI does not block.
+No manual confirmation is required between scans.
+Continuous scan mode operates correctly.",,,,

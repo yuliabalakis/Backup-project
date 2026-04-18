@@ -1,0 +1,97 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9010	Test Case	Ability to change the Arrival Date via a datepicker				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			2	Click in the Arrival Date field.	"The datepicker is open.
+The "Comment" field is empty.
+The selected date is highlighted by default.
+All dates that are less than the Ship Date are disabled.
+The user can't select the disabled date.
+"				
+			3	Select any avalible date that is more than the Ship Date.	"The corresponding date is selected in the datepicker.
+The previous configured Arrival Date is changed correspondingly."				
+			4	Click out of the opened datepicker.	"The datepicker is closed.
+The Arrival Date is changed accordingly to the selected one from the datepicker.
+The successful pop-up "Arrival Date updated" is displayed."				
+			5	Click in the Arrival Date field once again.	"The datepicker is open.
+The "Comment" field is empty.
+The previously selected date is highlighted by default.
+All dates that are less than the Ship Date are disabled.
+The user can't select the disabled date."				
+			6	Select the date that is equal to the Ship Date.	"The corresponding date is selected in the datepicker.
+The previous Arrival Date is changed correspondingly."				
+			7	Click out of the opened datepicker.	"The datepicker is closed.
+The Arrival Date is changed accordingly to the selected one from the datepicker.
+The successful pop-up "Arrival Date updated" is displayed."				
+9011	Test Case	Ability to close the successful pop-up that appears when the Arrival Date is successfully changed				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			2	Click in the Arrival Date field.	"The datepicker is open.
+"				
+			3	Select any avalible date from the datepicker.	"The corresponding date is selected .
+The previous date remains to be displayed in the Arrival Date field."				
+			4	Click out of the opened datepicker.	"The datepicker is closed.
+The Arrival Date is changed accordingly to the selected one from the datepicker.
+The successful pop-up "Arrival Date updated" is displayed."				
+			5	Click the [x] button in the pop-up.	The pop-up is closed.				
+9067	Test Case	No possibility to select a disabled Arrival Date from the date-picker				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			2	Click in the Arrival Date field.	"The datepicker is open.
+The "Comment" field is empty.
+The current date is highlighted by default.
+All dates that are less than the Ship Date are disabled.
+"				
+			3	Try to select any disabled date from the date-picker.	"The corresponding date is not selected.
+The previous date remains to be displayed in the Arrival Date field."				
+9069	Test Case	Ability to see the corresponding error pop-up if the request to update an Arrival Date fails				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	"Mock the request to update an Arrival Date to get any error in the response:
+PATCH/awb/logistics/arrival-date"	The corresponding request is mocked.				
+			2	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			3	Click in the Arrival Date field.	"The datepicker is open.
+"				
+			4	Select any valid date from the datepicker.	The corresponding date is selected.				
+			5	Click out of the opened datepicker.	"The datepicker is closed.
+The request PATCH/awb/logistics/arrival-date is sent with the mocked error.
+The previous selected date is displayed in the field.
+The error pop-up "Unable to save. Please try again later" is displayed."				
+9070	Test Case	Ability to close the error pop-up that appears if the Arrival Date is not updated				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	"Mock the request to update an Arrival Date to get any error in the response:
+PATCH/awb/logistics/arrival-date"	The corresponding request is mocked.				
+			2	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			3	Click in the Arrival Date field.	The datepicker is open.				
+			4	Select any valid date from the datepicker.	The corresponding date is selected.				
+			5	Click out of the opened datepicker.	"The datepicker is closed.
+The request PATCH/awb/logistics/arrival-date is sent with the mocked error.
+The previous selected date is displayed in the field.
+The error pop-up "Unable to save. Please try again later" is displayed."				
+			6	Click the [x] button in the error pop-up.	The error pop-up is closed.				
+9071	Test Case	Ability to add comments to the AWB				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page. 	"The page is open.
+The AWB list is displayed."				
+			2	Click in the Arrival Date field.	"The datepicker is open.
+The "Comment" field is an empty."				
+			3	Select any valid date from the datepicker.	The corresponding date is selected.				
+			4	"Enter any value in the "Comment" field:
+- letters
+- digits
+- spaces
+- special characters
+- arabisch
+- hieroglyphics"	"The corresponding value is entered.
+There are no errors."				
+			5	Click out of the opened datepicker.	"The datepicker is closed.
+The Arrival Date is changed.
+The comment is added to the appropriate AWB.
+There are no errors."				
+			6	Repeat Steps 2, 3, 4 and 5.	"One more comment is added to the appropriate AWB.
+The number of comments is changed correspondingly.There are no errors."				
+9141	Test Case	No possibility to enter more than 100 characters in the Comment field				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click in the Arrival Date field on any row.	The date-picker is open.				
+			3	Enter 100 characters in the Comment input.	"The appropriate characters are entered.
+There are no errors."				
+			4	Enter one more character in the Comment input. 	The appropriate character is not entered.				

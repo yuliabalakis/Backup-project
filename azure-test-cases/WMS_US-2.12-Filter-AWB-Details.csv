@@ -1,0 +1,193 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9051	Test Case	Ability to open Filters panel using Filter button on AWB Details page				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Navigate to AWB Details page for any Master AWB.  	Page is opened and AWB details table is displayed.  				
+			2	Click the Filter button. 	"Filters panel is opened as a right-side drawer.
+All accordion sections are displayed in collapsed state.
+Reset All and Apply Filters buttons are shown at the bottom of the panel.  "				
+9052	Test Case	Ability to close the Filter panel by clicking the [x] button				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the Filter button.	The Filter panel is open.				
+			2	Click the [x] button.	The Filter panel is closed.				
+9053	Test Case	Ability to open option accordions in the Filter pane				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The following accordions are presented:
+Supplier
+Brand
+SO Number
+Account
+Product
+Box Type"				
+			2	Open the Supplier accordion.	"The appropriate accordion is open.
+The following options are displayed.
+"				
+			3	Open the Brand accordion.	"The appropriate accordion is open.
+The following options are displayed.
+"				
+			4	Open the SO Number accordion.	"The appropriate accordion is open.
+The "Type SO Number" input is displayed.
+The "Add" button is displayed."				
+			5	Open the Account accordion.	"The appropriate accordion is open.
+The following options are displayed.
+"				
+			6	Open the Product accordion.	"The appropriate accordion is open.
+The following options are displayed.
+"				
+			7	Open the Box Type accordion.	"The appropriate accordion is open.
+The following options are displayed.
+"				
+9054	Test Case	Ability to apply a single Supplier filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the Supplier accordion.	"The accordion is open.
+The appropriate options are displayed."				
+			3	Check the checkbox of any supplier option.	"The corresponding checkbox is checked.
+There are no errors."				
+			4	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed
+The AWB Details list is changed accordingly."				
+9055	Test Case	Ability to apply a single Brand filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the Brand accordion.	"The accordion is open.
+The appropriate options are displayed."				
+			3	Check the checkbox of any brand option.	"The corresponding checkbox is checked.
+There are no errors."				
+			4	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+9056	Test Case	Ability to apply a single SO Number filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the SO Number accordion.	"The accordion is open.
+The SO Number input is displayed.
+The "Add" button is disabled."				
+			3	Enter any existing SO Number in the input.	"The appropriate number is entered.
+The "Add" button is enabled."				
+			4	Click the "Add" button.	"The entered SO number is added.
+There are no errors. "				
+			5	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added SO number is displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+			6	Repeat Steps #1 and #2.	"The SO number accordion is open.
+The input is displayed.
+The "Add" button is disabled."				
+			7	Enter a part of the existing SO Number.	"The part of the SO Number is entered.
+The "Add" button is enabled."				
+			8	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added SO number is displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+			9	Repeat Steps #1 and #2.	"The SO number accordion is open.
+The input is displayed.
+The "Add" button is disabled."				
+			10	Repeat Steps #1, #2 and #3 any number of times.	"The entered SO numbers are added.
+There are no errors. "				
+			11	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added SO number is displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+9057	Test Case	Ability to apply a single Account filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the "Account accordion.	"The accordion is open.
+The Product input is displayed.
+The "search icon" is disabled.
+The appropriate options are displayed."				
+			3	Type 1-2 characters into the Search Account field.	"No suggestions are displayed.
+The account list is not filtered.
+There are no errors."				
+			4	Type at least 3 characters that match an existing account, using any letter case.	"Account suggestions are displayed and filtered according to the entered text.
+The search is case‑insensitive."				
+			5	Select (check) any account option from the filtered list.	"The corresponding checkbox is checked.
+The selected account remains visible in the list.
+There are no errors."				
+			6	Click the "Apply Filters" button.	"The Filter panel is closed. 
+The selected account is displayed above the AWB Details table, and the table content is updated according to the selected account filter."				
+9058	Test Case	Ability to apply a single Product filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the "Product" accordion.	"The accordion is open.
+The Product input is displayed.
+The "search icon" is disabled.
+The appropriate options are displayed."				
+			3	Type 1-2 characters into the Search Account field.	"No suggestions are displayed.
+The product list is not filtered.
+There are no errors."				
+			4	Type at least 3 characters that match an existing account, using any letter case.	"Account suggestions are displayed and filtered according to the entered text.
+The search is case‑insensitive."				
+			5	Select (check) any account option from the filtered list.	"The corresponding checkbox is checked.
+The selected account remains visible in the list.
+There are no errors."				
+			6	Click the "Apply Filters" button.	"The Filter panel is closed. 
+The selected product is displayed above the AWB Details table, and the table content is updated according to the selected account filter."				
+9059	Test Case	Ability to apply a single Box Type filter				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Open the Box Type accordion.	"The accordion is open.
+The appropriate options are displayed."				
+			3	Check the checkbox of any box type option.	"The corresponding checkbox is checked.
+There are no errors."				
+			4	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+9060	Test Case	Ability to apply multiple filters				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Select any option from the Supplier accordion.	The appropriate option is selected.				
+			3	Select any option from the Brand accordion.	The appropriate option is selected.				
+			4	Add any valid SO number.	The appropriate number is added.				
+			5	Select any option from the Account accordion.	The appropriate option is selected.				
+			6	Select any option from the Product accordion.	The appropriate option is selected.				
+			7	Select any option from the Box Type accordion.	The appropriate option is selected.				
+			8	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+All selected options are displayed above the AWB Details table.
+The AWB Details table is changed accordingly."				
+9061	Test Case	Ability to reset all selected filters by clicking the "Reset All" button				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Select any different options from all accordions.	The appropriate options are selected.				
+			3	Click the "Apply Filters" button in the Filter panel.	"The Filter panel is closed.
+The selected filters are applied.
+The notification message "No results found" is displayed on the page.
+The AWB Details table is not displayed."				
+9062	Test Case	Ability to clear the applied filters				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Select any different options from all accordions.	The appropriate options are selected.				
+			3	Click the "Reset All" in the Filter panel.	The selected filter options are cleared.				
+			4	Apply any filters once again.	"The corresponding filters are applied.
+The selected filter options are displayed above the AWB Details table.
+The AWB details table is changed accordingly."				
+			5	Click the [x] button in any several applied filters.	"The appropriate filters are deleted.
+The AWB Details table is changed accordingly. "				
+			6	Click the [x] button in all other applied filters.	"All filters are deleted.
+"				
+9063	Test Case	Ability to see the corresponding notification if no results found in case of WAB Details filters are applied				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	"Select any filter option with no results returned.
+E.g., Enter non-existing SO Number."	The corresponding filter options are selected.				
+			3	Click the "Apply Filters" button in the Filter panel.	"The Filter panel is closed.
+The selected filters are applied.
+The AWB Details table is not displayed.
+The notification message "No results found" is displayed on the page."				
+9064	Test Case	Ability to see the corresponding error message if Atlas API returns an error when applying filters on the AWB Details page				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			2	Select any filter option with no results returned.	The corresponding filter options are selected.				
+			3	Intercept/Mock the request to apply filters for AWBs and change the response status code to the 503 status.	The request is sent with the 503 status code.				
+			4	Click the Refresh Page button.	"The request to apply filters for AWBs is resent with the 503 status code.
+The AWB Details table is not displayed.
+The corresponding error message is displayed on the page."				
+			5	Intercept/Mock the request to apply filters for AWBs and change the response status code to the 502 status.	The request is sent with the 502 status code.				
+			6	Click the Refresh Page button.	"The request to apply filters for AWBs is resent with the 502 status code.
+The AWB Details table is not displayed.
+The corresponding error message is displayed on the page."				
+			7	Click the Refresh Page button.	"The request to apply filters for AWBs is resent with the 500 status code.
+The AWB Details table is not displayed.
+The corresponding error message is displayed on the page."				
+			8	Intercept/Mock the request to apply filters for AWBs and change the response status code to the 504 status.	The request is sent with the 504 status code.				
+			9	Click the Refresh Page button.	"The request to apply filters for AWBs is resent with the 504 status code.
+The AWB Details table is not displayed.
+The corresponding error message is displayed on the page."				
+			10	Change the mocked response status code for the request to apply filters for AWBs to the 200 status.	The next request to apply filters for AWBs is sent with the 200 status code.				
+			11	Click the Refresh Page button.	"The request to apply filters for AWBs is resent with the 200 status code.
+The AWB Details table is displayed on the page according to the applied filters.
+There are no errors."				

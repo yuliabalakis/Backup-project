@@ -1,0 +1,419 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Area Path,Assigned To,State
+,Test Case,AC1 — Ability to scan a valid Farm Label after Pick Ticket is active,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.
+The progress indicator is displayed.",,,,
+,,,3,Scan a valid Farm Label barcode from a physical box.,"The Farm Label is scanned.
+The system stores the Farm Label value.
+The system waits for the Shipping Label scan.
+The Farm Label barcode is displayed in the Farm Label input field.",,,,
+,Test Case,AC1 — Ability to verify the system waits for Shipping Label after Farm Label scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan a valid Farm Label barcode.,"The Farm Label is stored.
+The system does not mark any box as Scanned yet.
+The progress counter does not increment.
+The Shipping Label field is ready for input.",,,,
+,Test Case,AC1 — Ability to scan Farm Label for a box that belongs to the active Pick Ticket,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (SO-100) that has boxes BOX-001 and BOX-002.,"The Pick Ticket is accepted.
+The box list shows BOX-001 and BOX-002.",,,,
+,,,3,Scan the Farm Label barcode for BOX-001.,"The Farm Label BOX-001 is scanned and stored.
+The system waits for the corresponding Shipping Label.
+No errors are displayed.",,,,
+,Test Case,"AC1 — No possibility to mark a box as scanned by scanning only the Farm Label, without Shipping Label",,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / N boxes"".",,,,
+,,,3,Scan a valid Farm Label barcode.,"The Farm Label is stored.
+The system waits for the Shipping Label.",,,,
+,,,4,Verify no box is marked as Scanned.,"No box in the list is highlighted with ""Shipped WH"" badge.
+The progress counter remains at 0 / N boxes.
+The system requires the Shipping Label scan to complete the triple scan.",,,,
+,Test Case,AC2 — Ability to scan Shipping Label that matches Farm Label and mark box as scanned,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / N boxes"".",,,,
+,,,3,Scan a valid Farm Label barcode (e.g. BOX-001).,"The Farm Label BOX-001 is stored.
+The system waits for the Shipping Label.",,,,
+,,,4,Scan the Shipping Label barcode that matches the Farm Label (BOX-001).,"The system validates: Farm Label barcode == Shipping Label barcode.
+The box BOX-001 is marked as Scanned in the Shipping flow.
+The scanned counter increments: ""Pick Ticket: {SO Number} — 1 / N boxes"".
+The scanned box is highlighted in the list with green status badge ""Shipped WH"".
+1 short beep.
+Toast notification: ""Box BOX-001 assigned to shipping"".
+Farm Label and Shipping Label fields reset — ready for the next box.",,,,
+,Test Case,AC2 — Ability to verify the scanned counter increments correctly after each successful match,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 4 boxes.,"The box list is loaded.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / 4 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for the first box.,"Progress updates to: ""Pick Ticket: {SO Number} — 1 / 4 boxes"".
+1 short beep.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for the second box.,"Progress updates to: ""Pick Ticket: {SO Number} — 2 / 4 boxes"".
+1 short beep.",,,,
+,,,5,Scan Farm Label and matching Shipping Label for the third box.,"Progress updates to: ""Pick Ticket: {SO Number} — 3 / 4 boxes"".
+1 short beep.",,,,
+,,,6,Scan Farm Label and matching Shipping Label for the fourth box.,"Progress updates to: ""Pick Ticket: {SO Number} — 4 / 4 boxes"".
+1 short beep.
+All boxes are highlighted with ""Shipped WH"" badge.",,,,
+,Test Case,AC2 — Ability to verify the scanned box is highlighted with Shipped WH badge,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has at least 3 boxes.,"The box list is loaded.
+All boxes are shown without highlight.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for one box.,"The scanned box is visually highlighted with green status badge ""Shipped WH"".
+Remaining boxes are shown without highlight.",,,,
+,,,4,Verify only the scanned box has the badge.,"Exactly one box has the ""Shipped WH"" badge.
+All other boxes remain in the default unscanned visual state.",,,,
+,Test Case,AC2 — Ability to verify the toast notification appears after successful match,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label barcode BOX-001.,"The Farm Label is stored.",,,,
+,,,4,Scan matching Shipping Label barcode BOX-001.,"The toast notification ""Box BOX-001 assigned to shipping"" is displayed.
+The toast contains the correct box barcode.
+The toast disappears after a short time.",,,,
+,Test Case,AC2 — Ability to verify Farm Label and Shipping Label fields reset after successful match,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box.,"The box is marked as Scanned.
+1 short beep.",,,,
+,,,4,Verify the Farm Label field is cleared.,"The Farm Label input field is empty and ready for the next scan.",,,,
+,,,5,Verify the Shipping Label field is cleared.,"The Shipping Label input field is empty and ready for the next scan.",,,,
+,,,6,Verify the Pick Ticket field still shows the SO number and remains locked.,"The Pick Ticket field displays the original SO number.
+The field is still locked.",,,,
+,Test Case,AC2 — Ability to verify the correct beep sound on successful match,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box.,"Exactly 1 short beep is played on successful match.
+Not 2 beeps. Not a long beep.",,,,
+,Test Case,AC2 — Ability to scan the next box immediately after fields reset,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for the first box.,"The box is marked as Scanned.
+Fields reset.",,,,
+,,,4,Immediately scan the Farm Label for the second box.,"The Farm Label is accepted and stored without delay.
+No additional confirmation or action is required between scans.
+Continuous scan mode operates correctly.",,,,
+,,,5,Scan the matching Shipping Label for the second box.,"The second box is marked as Scanned.
+Progress counter increments.
+1 short beep. Fields reset again.",,,,
+,Test Case,AC3 — Ability to see error when Farm Label and Shipping Label barcodes do not match,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan a valid Farm Label barcode (BOX-001).,"The Farm Label BOX-001 is stored.
+The system waits for the Shipping Label.",,,,
+,,,4,Scan a Shipping Label barcode that does NOT match the Farm Label (BOX-002).,"The red banner is displayed at the bottom of the screen: ""Farm Label and Shipping Label do not match. Check the labels or try another box"".
+2 beeps.
+Both Farm Label and Shipping Label fields reset.
+The box is NOT marked as Scanned.
+The progress counter does not increment.",,,,
+,Test Case,AC3 — Ability to verify both fields reset after mismatch error,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label BOX-001 and then scan mismatched Shipping Label BOX-002.,"The mismatch error banner is displayed.
+2 beeps.",,,,
+,,,4,Verify the Farm Label field is cleared.,"The Farm Label input field is empty.",,,,
+,,,5,Verify the Shipping Label field is cleared.,"The Shipping Label input field is empty.",,,,
+,,,6,Verify the operator must re-scan starting from Farm Label.,"The system expects a Farm Label scan as the next input.
+The operator cannot proceed to Shipping Label without first scanning a Farm Label.",,,,
+,Test Case,AC3 — Ability to retry and succeed after a mismatch error,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label BOX-001 and then scan mismatched Shipping Label BOX-002.,"The mismatch error is displayed.
+Both fields reset.
+2 beeps.",,,,
+,,,4,Scan Farm Label BOX-001 again.,"The Farm Label is accepted and stored.
+The error banner disappears.",,,,
+,,,5,Scan the correct matching Shipping Label BOX-001.,"The box is marked as Scanned.
+Progress counter increments.
+Toast notification: ""Box BOX-001 assigned to shipping"".
+1 short beep.
+Fields reset.",,,,
+,Test Case,AC3 — Ability to see mismatch error when scanned box does not belong to active Pick Ticket,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode (SO-100).,"The Pick Ticket SO-100 is accepted.
+The box list for SO-100 is loaded.",,,,
+,,,3,Scan a Farm Label barcode for a box that belongs to a different Sales Order.,"The Farm Label is scanned.",,,,
+,,,4,Scan the matching Shipping Label barcode for that box.,"The red banner is displayed: ""Farm Label and Shipping Label do not match. Check the labels or try another box"".
+Both fields reset.
+The box is not assigned to SO-100.
+2 beeps.",,,,
+,Test Case,AC3 — No possibility to increment progress counter on mismatch,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+Progress shows: ""Pick Ticket: {SO Number} — 0 / N boxes"".",,,,
+,,,3,Scan Farm Label BOX-001 and then scan mismatched Shipping Label BOX-999.,"The mismatch error is displayed.
+2 beeps.",,,,
+,,,4,Verify the progress counter.,"The progress counter remains at: ""Pick Ticket: {SO Number} — 0 / N boxes"".
+No box is highlighted in the list.
+The counter was not incremented.",,,,
+,Test Case,AC3 — Ability to verify the correct beep sound on mismatch (2 beeps),,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label and then scan a mismatched Shipping Label.,"Exactly 2 beeps are played.
+Not 1 short beep. Not a long beep.",,,,
+,Test Case,AC4 — Ability to see Scan Pick Ticket First error when scanning Farm Label without active Pick Ticket,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned yet.",,,,
+,,,2,Scan a valid Farm Label barcode.,"The red banner is displayed at the bottom of the screen: ""Scan Pick Ticket First"".
+The Farm Label is not accepted.
+The Farm Label value is not stored.
+2 beeps.",,,,
+,Test Case,AC4 — Ability to see Scan Pick Ticket First error when scanning Shipping Label without active Pick Ticket,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned yet.",,,,
+,,,2,Scan a valid Shipping Label barcode.,"The red banner is displayed at the bottom of the screen: ""Scan Pick Ticket First"".
+The Shipping Label is not accepted.
+2 beeps.",,,,
+,Test Case,AC4 — Ability to see Scan Pick Ticket First error when manually entering Farm Label without active Pick Ticket,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned yet.",,,,
+,,,2,Manually type a valid Farm Label barcode in the Farm Label input.,"The red banner is displayed: ""Scan Pick Ticket First"".
+The Farm Label is not accepted.
+2 beeps.",,,,
+,Test Case,AC4 — Ability to see Scan Pick Ticket First error when manually entering Shipping Label without active Pick Ticket,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned yet.",,,,
+,,,2,Manually type a valid Shipping Label barcode in the Shipping Label input.,"The red banner is displayed: ""Scan Pick Ticket First"".
+The Shipping Label is not accepted.
+2 beeps.",,,,
+,Test Case,AC4 — Ability to proceed after resolving Scan Pick Ticket First error,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.",,,,
+,,,2,Scan a valid Farm Label barcode without scanning Pick Ticket first.,"The red banner ""Scan Pick Ticket First"" is displayed.
+2 beeps.",,,,
+,,,3,Scan a valid Pick Ticket barcode.,"The error banner disappears.
+The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,4,Scan a valid Farm Label barcode.,"The Farm Label is accepted and stored.
+The system waits for the Shipping Label.
+No error is displayed.",,,,
+,,,5,Scan the matching Shipping Label barcode.,"The box is marked as Scanned.
+1 short beep.
+The error from Step 2 does not affect subsequent scanning.",,,,
+,Test Case,AC4 — No possibility to accept any label scan when Pick Ticket is not active,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned.",,,,
+,,,2,Scan a Farm Label barcode.,"The error ""Scan Pick Ticket First"" is displayed. Scan not accepted.",,,,
+,,,3,Scan a Shipping Label barcode.,"The error ""Scan Pick Ticket First"" is displayed. Scan not accepted.",,,,
+,,,4,Manually enter a Farm Label barcode.,"The error ""Scan Pick Ticket First"" is displayed. Entry not accepted.",,,,
+,,,5,Manually enter a Shipping Label barcode.,"The error ""Scan Pick Ticket First"" is displayed. Entry not accepted.",,,,
+,,,6,Verify no data is stored or processed.,"No Farm Label or Shipping Label values are stored.
+No box is marked as Scanned.
+The progress indicator is not displayed.
+All inputs remain in the initial state.",,,,
+,Test Case,AC5 — Ability to see Duplicated Scan modal when scanning the same box barcode twice,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan Farm Label BOX-001.,"The Farm Label is stored.",,,,
+,,,4,Scan matching Shipping Label BOX-001.,"The box is marked as Scanned.
+Progress counter increments.
+1 short beep.",,,,
+,,,5,Scan Farm Label BOX-001 again.,"The Farm Label is scanned.",,,,
+,,,6,Scan Shipping Label BOX-001 again.,"The ""Duplicated Scan"" modal window is displayed with:
+""Duplicated Scan""
+""This box has already been added.""
+""Pick Ticket: {SO Number}""
+""Farm/Shipping Label: BOX-001""
+The ""Got it"" button is displayed.
+2 beeps.",,,,
+,Test Case,AC5 — Ability to close Duplicated Scan modal and reset fields,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box.,"The box is marked as Scanned.",,,,
+,,,4,Scan the same Farm Label and Shipping Label again.,"The Duplicated Scan modal is displayed.
+2 beeps.",,,,
+,,,5,Tap the ""Got it"" button.,"The modal window is closed.
+Farm Label field is cleared.
+Shipping Label field is cleared.
+The fields are ready for the next scan.",,,,
+,Test Case,AC5 — No possibility to increment progress counter on duplicate scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 3 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 0 / 3 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for the first box.,"Progress shows: ""Pick Ticket: {SO Number} — 1 / 3 boxes"".",,,,
+,,,4,Scan the same Farm Label and Shipping Label again (duplicate).,"The Duplicated Scan modal is displayed.
+2 beeps.",,,,
+,,,5,Tap ""Got it"" to close the modal.,"The modal is closed.",,,,
+,,,6,Verify the progress counter.,"The progress counter remains at: ""Pick Ticket: {SO Number} — 1 / 3 boxes"".
+The counter was NOT incremented by the duplicate scan.
+No additional box is highlighted in the list.",,,,
+,Test Case,AC5 — Ability to verify Duplicated Scan modal displays correct Pick Ticket and barcode info,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan Pick Ticket barcode SO-12345.,"The Pick Ticket SO-12345 is accepted.",,,,
+,,,3,Scan Farm Label BOX-777 and matching Shipping Label BOX-777.,"The box is marked as Scanned.",,,,
+,,,4,Scan Farm Label BOX-777 and Shipping Label BOX-777 again.,"The Duplicated Scan modal displays:
+""Duplicated Scan""
+""This box has already been added.""
+""Pick Ticket: SO-12345""
+""Farm/Shipping Label: BOX-777""
+The SO number and barcode in the modal match the actual values.",,,,
+,Test Case,AC5 — Ability to scan a different box after closing Duplicated Scan modal,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label BOX-001 and matching Shipping Label BOX-001.,"The box is marked as Scanned.",,,,
+,,,4,Scan Farm Label BOX-001 and Shipping Label BOX-001 again (duplicate).,"The Duplicated Scan modal is displayed.
+2 beeps.",,,,
+,,,5,Tap ""Got it"" to close the modal.,"The modal is closed. Fields reset.",,,,
+,,,6,Scan Farm Label BOX-002 (a different box).,"The Farm Label is accepted and stored.
+No error is displayed.",,,,
+,,,7,Scan matching Shipping Label BOX-002.,"The box BOX-002 is marked as Scanned.
+Progress counter increments.
+1 short beep.
+The duplicate scan did not affect the ability to scan other boxes.",,,,
+,Test Case,AC5 — Ability to verify the correct beep sound on duplicate scan (2 beeps),,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for a box.,"1 short beep.",,,,
+,,,4,Scan the same Farm Label and Shipping Label again.,"Exactly 2 beeps are played.
+Not 1 short beep. Not a long beep.",,,,
+,Test Case,AC6 — Ability to see Unknown Label Type error when scanning unrecognized barcode before Pick Ticket,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,"The Shipping screen is open.
+No Pick Ticket has been scanned.",,,,
+,,,2,Scan a barcode that does not match any known label format (not a Pick Ticket / Farm Label / Shipping Label).,"The red banner is displayed at the bottom of the screen: ""Unknown Label Type — This barcode is not a Pick Ticket. Check the labels or try another scan.""
+The scan is not accepted.
+2 beeps.",,,,
+,Test Case,AC6 — Ability to see Unknown Label Type error when scanning unrecognized barcode after Pick Ticket is active,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan a barcode in an unrecognized format in the Farm Label field.,"The red banner is displayed: ""Unknown Label Type — This barcode is not a Pick Ticket. Check the labels or try another scan.""
+The barcode is not accepted as a Farm Label.
+2 beeps.",,,,
+,Test Case,AC6 — Ability to see Unknown Label Type error for unrecognized barcode in Shipping Label field,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan a valid Farm Label barcode.,"The Farm Label is stored.",,,,
+,,,4,Scan a barcode in an unrecognized format in the Shipping Label field.,"The red banner is displayed: ""Unknown Label Type — This barcode is not a Pick Ticket. Check the labels or try another scan.""
+The barcode is not accepted as a Shipping Label.
+2 beeps.",,,,
+,Test Case,AC6 — No possibility to store or process an unknown barcode,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan a barcode in an unrecognized format.,"The error banner is displayed.
+2 beeps.",,,,
+,,,4,Verify no data is stored.,"The Farm Label field remains empty (or retains previous valid value if applicable).
+No box is marked as Scanned.
+The progress counter is not affected.
+The unknown barcode is not stored anywhere in the system.",,,,
+,Test Case,AC6 — Ability to continue scanning after Unknown Label Type error,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan a barcode in an unrecognized format.,"The error ""Unknown Label Type"" is displayed.
+2 beeps.",,,,
+,,,4,Scan a valid Farm Label barcode.,"The error banner disappears.
+The Farm Label is accepted and stored.
+The system waits for the Shipping Label.",,,,
+,,,5,Scan the matching Shipping Label barcode.,"The box is marked as Scanned.
+1 short beep.
+The Unknown Label Type error from Step 3 does not affect subsequent scanning.",,,,
+,Test Case,AC6 — Ability to verify the correct beep sound on unknown label type (2 beeps),,,,3,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a barcode in an unrecognized format.,"Exactly 2 beeps are played.
+Not 1 short beep. Not a long beep.",,,,
+,Test Case,AC7 — Ability to verify progress indicator updates immediately after each successful scan,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 5 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 0 / 5 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for the first box.,"The progress indicator updates immediately to: ""Pick Ticket: {SO Number} — 1 / 5 boxes"".
+There is no delay between the successful scan and the counter update.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for the second box.,"The progress indicator updates immediately to: ""Pick Ticket: {SO Number} — 2 / 5 boxes"".",,,,
+,,,5,Scan Farm Label and matching Shipping Label for the third box.,"The progress indicator updates immediately to: ""Pick Ticket: {SO Number} — 3 / 5 boxes"".",,,,
+,Test Case,AC7 — Ability to verify the box list updates in real time to reflect newly scanned box,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has at least 3 boxes.,"The box list is loaded.
+All boxes are shown without highlight.",,,,
+,,,3,Scan Farm Label and matching Shipping Label for one box.,"The scanned box is immediately highlighted with ""Shipped WH"" badge.
+The change is visible in the box list without any manual refresh.
+Remaining boxes remain without highlight.",,,,
+,,,4,Scan Farm Label and matching Shipping Label for a second box.,"The second box is immediately highlighted with ""Shipped WH"" badge.
+Both scanned boxes are now highlighted.
+The list update is real-time.",,,,
+,Test Case,AC7 — No possibility for progress indicator to show stale data after scan,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode that has 3 boxes.,"Progress shows: ""Pick Ticket: {SO Number} — 0 / 3 boxes"".",,,,
+,,,3,Scan Farm Label and matching Shipping Label for the first box.,"Progress immediately shows 1 / 3. Not 0 / 3.",,,,
+,,,4,Scan Farm Label and mismatched Shipping Label (error).,"Progress remains at 1 / 3. Not incremented on error.",,,,
+,,,5,Scan Farm Label and matching Shipping Label for the second box.,"Progress immediately shows 2 / 3. Not 1 / 3.",,,,
+,,,6,Scan the same box again (duplicate — modal appears and is closed).,"Progress remains at 2 / 3. Not incremented on duplicate.",,,,
+,,,7,Scan Farm Label and matching Shipping Label for the third box.,"Progress immediately shows 3 / 3.
+The progress indicator accurately reflects the real-time state at every step.",,,,
+,Test Case,AC7 — Ability to verify progress indicator format remains consistent,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode SO-999 that has 4 boxes.,"Progress shows: ""Pick Ticket: SO-999 — 0 / 4 boxes"".",,,,
+,,,3,Scan all 4 boxes one by one.,"After each scan the format remains consistent:
+""Pick Ticket: SO-999 — 1 / 4 boxes""
+""Pick Ticket: SO-999 — 2 / 4 boxes""
+""Pick Ticket: SO-999 — 3 / 4 boxes""
+""Pick Ticket: SO-999 — 4 / 4 boxes""
+The SO number, format, and total count remain the same throughout.",,,,
+,Test Case,AC8 — Ability to manually enter a valid Farm Label barcode instead of scanning,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Manually type a valid Farm Label barcode in the Farm Label input.,"The Farm Label is accepted and stored.
+The system waits for the Shipping Label.
+The same behavior as scanning the barcode.",,,,
+,,,4,Scan the matching Shipping Label barcode.,"The box is marked as Scanned.
+1 short beep.
+Toast notification displayed.
+Fields reset.",,,,
+,Test Case,AC8 — Ability to manually enter a valid Shipping Label barcode instead of scanning,,,,1,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Scan a valid Farm Label barcode.,"The Farm Label is stored.",,,,
+,,,4,Manually type the matching Shipping Label barcode in the Shipping Label input.,"The system validates Farm Label == Shipping Label.
+The box is marked as Scanned.
+1 short beep.
+Toast notification displayed.
+Fields reset.
+The same behavior as scanning the barcode.",,,,
+,Test Case,AC8 — Ability to manually enter both Farm Label and Shipping Label,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Manually type a valid Farm Label barcode (BOX-001).,"The Farm Label is accepted and stored.",,,,
+,,,4,Manually type the matching Shipping Label barcode (BOX-001).,"The system validates Farm Label == Shipping Label.
+The box is marked as Scanned.
+Progress counter increments.
+Toast notification: ""Box BOX-001 assigned to shipping"".
+1 short beep.
+Fields reset.",,,,
+,Test Case,AC8 — Ability to see mismatch error when manually entering mismatched Shipping Label,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Manually type Farm Label barcode BOX-001.,"The Farm Label is stored.",,,,
+,,,4,Manually type a different Shipping Label barcode BOX-002.,"The red banner is displayed: ""Farm Label and Shipping Label do not match. Check the labels or try another box"".
+Both fields reset.
+The box is not marked as Scanned.
+2 beeps.
+The same validation as for barcode scan.",,,,
+,Test Case,AC8 — Ability to use mixed input methods (scan and manual) within the same session,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.
+The box list is loaded.",,,,
+,,,3,Manually type a valid Farm Label barcode for the first box.,"The Farm Label is accepted and stored.",,,,
+,,,4,Scan the matching Shipping Label barcode.,"The first box is marked as Scanned.
+1 short beep.",,,,
+,,,5,Scan a valid Farm Label barcode for the second box.,"The Farm Label is accepted and stored.",,,,
+,,,6,Manually type the matching Shipping Label barcode.,"The second box is marked as Scanned.
+1 short beep.
+The system handles mixed scan/manual entry within the same session without errors.",,,,
+,Test Case,AC8 — Ability to see Duplicated Scan modal when manually entering a duplicate barcode,,,,2,WMS,Yuliya Balakis <yuliya.balakis@rosaprima.com>,Design
+,,,1,Open the Shipping screen on Zebra.,The Shipping screen is open.,,,,
+,,,2,Scan a valid Pick Ticket barcode.,"The Pick Ticket is accepted.",,,,
+,,,3,Scan Farm Label BOX-001 and matching Shipping Label BOX-001.,"The box is marked as Scanned.",,,,
+,,,4,Manually type Farm Label BOX-001.,"The Farm Label is stored.",,,,
+,,,5,Manually type Shipping Label BOX-001.,"The Duplicated Scan modal is displayed with correct info.
+2 beeps.
+The same validation as for barcode scan.",,,,
+,,,6,Tap ""Got it"" to close the modal.,"The modal is closed. Fields reset.
+No duplicate is assigned.",,,,

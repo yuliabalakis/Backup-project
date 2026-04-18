@@ -1,0 +1,234 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+8982	Test Case	Ability to open the Filter panel by clicking the Filter button				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The following accordions are presented:
+Airline
+Location
+Ship Date
+SO Number
+Ship Via
+All accordions are presented in the closed state.
+The buttons "Reset All" and "Apply Filters" are displayed at the bottom of the Filter panel."				
+8983	Test Case	Ability to close the Filter panel by clicking the [x] button				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	The Filter panel is open.				
+			3	Click the [x] button.	The Filter panel is closed.				
+8984	Test Case	Ability to open option accordions in the Filter panel				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The following accordions are presented:
+Airline
+Location
+Ship Date
+SO Number
+Ship Via
+"				
+			3	Open the Airline accordion.	"The appropriate accordion is open.
+The appropriat supported options are displayed.
+"				
+			4	Open the Location accordion.	"The appropriate accordion is open.
+The appropriat supported options are displayed."				
+			5	Open the Ship Date accordion.	"The appropriate accordion is open.
+Two date inputs "From" and "To" are displayed."				
+			6	Open the SO Number accordion.	"The appropriate accordion is open.
+The "Type SO Number" input is displayed.
+The "Add" button is displayed."				
+			7	Open the Ship Via accordion.	"The appropriate accordion is open.
+The appropriat supported options are displayed."				
+8985	Test Case	Ability to apply a single Airline filter				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state.
+"				
+			3	Open the Airline accordion.	"The accordion is open.
+The appropriate options are displayed.
+"				
+			4	Check the checkbox of any airline option.	"The corresponding checkbox is checked.
+There are no errors."				
+			5	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed above the AWB table.
+The AWB list is changed accordingly."				
+8986	Test Case	Ability to apply a single Location filter				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Location accordion.	"The accordion is open.
+The appropriate options are displayed."				
+			4	Check the checkbox of any location option.	"The corresponding checkbox is checked.
+There are no errors."				
+			5	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed above the AWB table.
+The AWB list is changed accordingly."				
+8987	Test Case	Ability to apply a single Ship Date filter				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Ship Date accordion.	"The accordion is open.
+The appropriate date inputs are displayed."				
+			4	Click the datepicker icon in the "From" input.	"The appropriate datepicker is open.
+The current month and year are displayed by default.
+The current date is marked by default."				
+			5	Select any valid date from the "From" datepicker.	"The appropriate datepicker is closed.
+The selected date is displayed in the From input."				
+			6	Click the datepicker icon in the "To" input.	"The appropriate datepicker is open.
+The current month and year are displayed by default.
+The current date is marked by default."				
+			7	Select any valid date from the "To" datepicker.	"The appropriate datepicker is closed.
+The selected date is displayed in the To input."				
+			8	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected period is displayed above the AWB table.
+The AWB list is changed accordingly."				
+8988	Test Case	Ability to apply a single SO Number filter				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the SO Number accordion.	"The accordion is open.
+The SO Number input is displayed.
+The "Add" button is disabled."				
+			4	Enter any existing SO Number in the input.	"The appropriate number is entered.
+The "Add" button is enabled."				
+			5	Click the "Add" button.	"The entered SO number is added.
+There are no errors. "				
+			6	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added SO number is displayed above the AWB table.
+The AWB list is changed accordingly."				
+			7	Repeat Steps #2 and #3.	"The SO number accordion is open.
+The input is displayed.
+The "Add" button is disabled."				
+			8	Enter a part of the existing SO Number.	"The part of the SO Number is entered.
+The "Add" button is enabled."				
+			9	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added part of the SO number is displayed above the AWB table.
+The message "No results found" is displayed."				
+			10	Repeat Steps #2 and #3.	"The SO number accordion is open.
+The input is displayed.
+The "Add" button is disabled."				
+			11	Repeat Steps #2, #3 and #4 any number of times.	"The entered SO numbers are added.
+There are no errors. "				
+			12	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The added SO numbers are displayed separately above the AWB table.
+The AWB list is changed accordingly."				
+8989	Test Case	Ability to apply a single Ship Via filter				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Ship Via accordion.	"The accordion is open.
+The appropriate options are displayed."				
+			4	Check the checkbox of any ship via option.	"The corresponding checkbox is checked.
+There are no errors."				
+			5	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+The selected option is displayed above the AWB table.
+The AWB list is changed accordingly."				
+8990	Test Case	Ability to apply multiple filters				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Select any option from the Airline accordion.	The appropriate option is selected.				
+			4	Select any option from the Location accordion.	The appropriate option is selected.				
+			5	Select any valid Ship Date period.	The appropriate period is selected.				
+			6	Add any valid SO number.	The appropriate period is added.				
+			7	Select any option from the Ship Via accordion.	The appropriate option is selected.				
+			8	Click the "Apply Filters" buttons.	"The Filter panel is closed.
+All selected options are displayed above the AWB table.
+The AWB list is changed accordingly."				
+8991	Test Case	Ability to reset all selected filters by clicking the "Reset All" button				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Select any different options from all accordions.	The appropriate options are selected.				
+			4	Click the "Reset All" button in the Filter panel.	"The Filter panel is closed.
+The selected filters are erased.
+The whole AWB list is displayed."				
+8992	Test Case	Ability to clear the applied filters				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Select any different options from all accordions.	The appropriate options are selected.				
+			4	Click the "Reset All" in the Filter panel.	"The selected filter options are cleared.
+ "				
+			5	Apply any filters once again.	"The corresponding filters are applied.
+The selected filter options are displayed above the AWB table.
+The AWB list is changed accordingly."				
+			6	Click the [x] button in any several applied filters.	"The appropriate filters are deleted.
+The AWB list is changed accordingly. "				
+			7	Click the [x] button in all other applied filters.	"All filters are deleted.
+The full AWB list is displayed."				
+8998	Test Case	Ability to see the corresponding notification message if applied filters return no results				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	"Select any filter option with no results returned.
+E.g., Enter non-existing SO Number."	The corresponding filter options are selected.				
+			4	Click the "Apply Filters" button in the Filter panel.	"The Filter panel is closed.
+The selected filters are applied.
+The AWB list is not displayed.
+The notification message "No results found" is displayed on the page."				
+8999	Test Case	Ability to see the corresponding error message if Atlas API returns an error				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Mock the request to filter AWB Summary with any error.	The corresponding request is mocked.				
+			2	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			3	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			4	"Select any filter options from any filter accordions.
+"	The corresponding filter options are selected.				
+			5	Click the "Apply Filters" button in the Filter panel.	"The Filter panel is closed.
+The selected filters are applied.
+The AWB list is not displayed.
+The error message "Something went wrong. Please, try again later or refresh page" is displayed on the page.
+The "Refresh Page" button is displayed."				
+9000	Test Case	Ability to select options in the Ship Via filter via the All button				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Ship Via accordion.	"The corresponding accordion is open.
+The "All" checkbox is an empty.
+The option checkboxes are empty as well."				
+			4	Check the "All" checkbox.	"The corresponding checkbox is checked.
+All option checkboxes are checked."				
+			5	Unheck the "All" checkbox.	"The corresponding checkbox is unchecked.
+All option checkboxes are unchecked."				
+			6	Check any single option checkbox.	"The corresponding checkbox is checked.
+The "All" checkbox is displayed with the "-" inside."				
+			7	Check other remaining option checkboxes.	"All option checkboxes are checked.
+The "All" checkbox is checked."				
+			8	Unheck any single option checkbox.	"The corresponding checkbox is unchecked.
+The "All" checkbox is displayed with the "-" inside."				
+9001	Test Case	No possibility to enter the Ship Date manually				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Ship Date accordion.	The corresponding accordion is open.				
+			4	Try to enter any date in the "From" and "To" inputs manually.	"The inputs are disabled.
+The dates are not entered."				
+9002	Test Case	Ability to see disabled dates in the Ship Date datepickers to prevent selecting the "From" date > "To" date				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the "Filter" button.	"The Filter panel is open.
+The corresponding accordions are displayed in the closed state."				
+			3	Open the Ship Date accordion.	The corresponding accordion is open.				
+			4	Select any date from the "From" datepicker.	"The corresponding date is selected.
+There are no errors."				
+			5	Open the "To" datepicker.	"The "To" datepicker is open.
+All dates that < than the selected "From" date are disabled.
+The user can't select the disabled date."				
+			6	Reset all filters.	All filters are reseted.				
+			7	Select any date from the "To" datepicker.	"The corresponding date is selected.
+There are no errors."				
+			8	Open the "From" datepicker.	"The "From" datepicker is open.
+All dates that > than the selected "To" date are disabled.
+The user can't select the disabled date."				

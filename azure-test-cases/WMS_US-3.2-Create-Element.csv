@@ -1,0 +1,45 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9170	Test Case	Ability to create a Warehouse				1	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	In the Locations side menu, select the required location and click "Add"	A Warehouse creation form is opened. 				
+			2	Enter a unique Warehouse name.  	A new Warehouse is created in Active state. 				
+9171	Test Case	Ability to create a Zone under Warehouse				1	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	In the tree on the left, select the required Warehouse.  	Zone level under the selected Warehouse is displayed.				
+			2	Click "Add Zone" button.  	A Zone creation form is opened.				
+			3	Enter a unique Zone name.	A new Zone is created in Active state.				
+9172	Test Case	Ability to create a Rack (group/prefix) under Zone				1	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	In the hierarchy select Warehouse → required Zone. 	Level Rack under the selected Zone is displayed.				
+			2	 Click Add Rack creation icon under the selected Zone.  	A Rack creation form "Add New Rack" with field "Columns", "Rows", "Rack Name/Locations Prefix" is opened. 				
+			3	"Enter a unique Rack name and Locations Prefix.
+Set numeric ranges in Columns and Rows.
+Click "Add" button.
+"	A new Rack group with the given prefix and column/row ranges is created.				
+9208	Test Case	Ability to prevent creation of warehouse with duplicate name in the same location				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click "+ Add" button next to location	Warehouse creation form is opened				
+			2	Enter existing name "Warehouse 1"	"Name is entered.
+System prevents creation and displays validation error: "The same name already exists under this structure""				
+9209	Test Case	Ability to verify warehouse name field is mandatory				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Click "+ Add" button next to location	Warehouse creation form is opened				
+			2	Leave name field empty	"Field is empty.
+System prevents creation and displays validation error about mandatory name."				
+9210	Test Case	Ability to prevent creation of zone with duplicate name				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Select warehouse containing zone "Zone 1"	"Warehouse is selected.
+Zone is displayed."				
+			2	Click "+ Add Zone" button.	Zone created with name "Zone 2".				
+			3	Enter existing name "Zone 1"	"Name is entered.
+System prevents creation and displays validation error: "The same name already exists under this structure"."				
+9211	Test Case	Ability to prevent creation of rack with duplicate name under the same zone				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	 Select zone containing "Rack A".	Zone is selected.				
+			2	Click "+ Add Rack" button.	 Form is opened.				
+			3	Enter existing name "Rack A".	Name is entered.				
+			4	Click "Add" button.	System prevents creation and displays error: "The same name already exists under this structure".				
+9212	Test Case	Ability to create rack positions in bulk using prefix and numeric range				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Select a rack in structure.	Rack is selected.				
+			2	Click "+ Add Rack" for bulk creation	Rack positions creation form is opened.				
+			3	"Enter prefix "A".
+Enter range: Column/Row from 1 to 5."	"Prefix is entered.
+Range is entered."				
+			4	Click "Add" button	System creates 5 rack positions: A001, A002, A003, A004, A005.				
+9213	Test Case	Ability to prevent creation of rack position with duplicate identifier				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Select rack containing "A001".	Rack is selected.				
+			2	Attempt to create rack position with prefix "A" and number 1.	"System prevents creation.
+Error is displayed: "The same name already exists under this structure"."				

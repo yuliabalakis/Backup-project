@@ -1,0 +1,34 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9133	Test Case	Ability to preview all associated labels for a specific AWB Number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Select any AWB Number from the list.	The corresponding AWB Number is selected.				
+			3	Click the print icon on the selected row.	"The user is redirected to the page with the label preview.
+The first 5 labels for all boxes/lines associated with that AWB Number are generated with the fixed template and size 10 x 10 sm.
+The template includes:
+- MAWB + 4 last digits from the AWB number
+- R sign
+- Rosaprima 
+- 175 SW 7th Street, Suit 2301
+Miami, FL 31130
+- ROSAPRIMA
+- {product name}
+- (Space for detail of assorted boxes)
+- box barcode 
+- box size
+- SO Number
+- barcode (vertical position on the right with the barcode number n/N)"				
+			4	Scroll the page.	Each 5 labels are generated at once.				
+9137	Test Case	Ability to see the corresponding error pop-up if the printing generation is failed				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Mock the request to generate printing with any 4xx, 5xx error.	The corresponding request is mocked.				
+			2	Go to the AWB Summary page.	"The page is open.
+The AWB list is open."				
+			3	Select any AWB from the list.	The appropriate row with AWB is selected.				
+			4	Click the print icon in the selected row.	"The request is sent with the corresponding error.
+The label is not generated.
+The error pop-up "Generation failed. Please try again later" is displayed."				
+9303	Test Case	Ability to see the corresponding notification message if there are no labels under the selected AWB Number				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Go to the AWB Summary page.	"The page is open.
+The AWB list is displayed."				
+			2	Click the print icon on the AWB Number that doesn't have any labels.	"The notification pop-up "No labels available for this AWB" is displayed.
+The labels are not generated."				

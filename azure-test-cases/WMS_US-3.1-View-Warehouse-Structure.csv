@@ -1,0 +1,40 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9158	Test Case	Ability to see a Warehouse hierarchical structure on the Warehouse Configuration page				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is authorized.
+There are no errors."				
+			2	Go to the Warehouse Configuration tab in the side menu.	"The user is redirected to the Warehouse Configuration page:
+- The list of locations is displayed in the Warehouses side menu (Country/State(Optional)/City).
+- The list of the Warehouses is displayed inside each location with the "+Add" button.
+- The first Warehouse from the list in the first location is selected by defoult.
+- The hierarchical structure of the selected Warehouse is displayed on page: Warehouse/Zone/Rack/Rack position.
+- All accordions in the opened state by defoult."				
+9159	Test Case	Ability to see all accordions of the Warehouse structure in the closed state by default				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is authorized.
+There are no errors."				
+			2	Go to the Warehouse Configuration tab in the side menu.	"The user is redirected to the Warehouse Configuration page.
+The hierarchical Warehouse structure is displayed on the page.
+All accordions are in the closed state.
+"				
+			3	Open all accordions in the Warehouse structure.	All accordions are open.				
+			4	Refresh the page.	"The page is refreshed.
+All accordions in the Warehouse structure are in the closed state."				
+9160	Test Case	Ability to select other Warehouses from the list within different Locations				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is authorized.
+There are no errors."				
+			2	Go to the Warehouse Configuration tab in the side menu.	"The user is redirected to the Warehouse Configuration page.
+The first Warehouse from the list within the first Location is selected.
+The hierarchical structure of the selected Warehouse is displayed on the page.
+"				
+			3	Select any other Warehouse from the list within the same Location.	"The corresponding Warehouse is selected.
+The hierarchical structure of the selected Warehouse is displayed on the page."				
+			4	Select any other Warehouse from the list within another Location.	"The corresponding Warehouse is selected.
+The hierarchical structure of the selected Warehouse is displayed on the page."				
+9161	Test Case	Ability to collaps/open the Warehouses side menu				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is authorized.
+There are no errors."				
+			2	Go to the Warehouse Configuration tab in the side menu.	"The user is redirected to the Warehouse Configuration page.
+The Warehouses side manu is in the opened state by default. "				
+			3	Click the corresponding icon to close the Warehouses side manu.	"The side menu is closed.
+The list of Locations with Warehouses is not displayed."				
+			4	Refresh the page.	"The page is refreshed.
+The Warehouses side menu is in the opened state by default. "				

@@ -1,0 +1,113 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9196	Test Case	Ability to see the corresponding hint via hovering on the eye icon in the specified rack position				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redirected to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Hover a cursor on the eye icon of any rack position. 	The hint "Preview Label" is displayed.				
+9197	Test Case	Ability to generate a label for a single rack position				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redirected to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click the eye icon of any rack position. 	"The process of label generation for the selected rack position is started.
+The user is redirected to the page with a label.
+The label for the selected rack position is displayed on the page."				
+9199	Test Case	Ability to see in the rack label the barcode value equal to rack identifier				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redirected to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click the eye icon of any rack position. 	"The label for the selected rack position is generated.
+The label includes:
+- rack position identifier (e.g., A001)- barcode value"				
+			4	Decode the barcode value.	"The barcode value is decoded.
+The barcode value equal to rack identifier."				
+9200	Test Case	Ability to produce the same barcode value if the user generates the label one more time				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redirected to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click the eye icon of any rack position. 	"The label for the selected rack position is generated.
+The label includes:
+- rack position identifier (e.g., A001)- barcode value"				
+			4	Decode the barcode value.	"The barcode value is decoded.
+The barcode value equal to rack identifier."				
+			5	Generate the label for the same rack position.	"The label for the selected rack position is generated.
+The label includes:
+- rack position identifier (e.g., A001)- barcode value"				
+			6	Decode the barcode value.	"The barcode value is decoded.
+The barcode value is not changed and it is equal to rack identifier."				
+9201	Test Case	Ability to see the corresponding error pop-up if the label generation process fails				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Mock the request to generate rack label with any 4xx/5xx error.	The corresponding request is mocked.				
+			4	Click the eye icon of any rack position. 	"The request is sent with the appropriate error.
+The error pop-up "Generation failed. Please try again later" is displayed."				
+9202	Test Case	Ability to close the error pop-up that appeared if the label generation process fails				3	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Mock the request to generate rack label with any 4xx/5xx error.	The corresponding request is mocked.				
+			4	Click the eye icon of any rack position. 	"The request is sent with the appropriate error.
+The error pop-up "Generation failed. Please try again later" is displayed."				
+			5	Click the [x] button the error pop-up.	The error pop-up is closed.				
+9203	Test Case	Ability to generate rack labels in a bulk via the modal window to update the rack				1	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click on any Rack table.	"The appropriate Rack table is highlighted.
+The modal window to update the Rack is displayed.The structure inside the modal window corresponds the selected Rack structure.The eye icon is displayed within the modal window."				
+			4	Hover the cursor on the eye icon in the modal window.	The hint "Generate Labels" is displayed.				
+			5	Click the eye icon in the modal window.	"The user is redirected to the page with generated labels.
+The labels for all rack positions are displayed on the page.
+There are no errors."				
+9220	Test Case	Ability to generate rack labels in a bulk according to the previous set up if rack updates are not applied				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click on any empty place inside the Rack table.	"The modal window to update the Rack is displayed.
+The structure inside the modal window corresponds the selected Rack structure.
+The eye icon is displayed within the modal window."				
+			4	Change any values in any fields inside the modal window.	The corresponding values are changed.				
+			5	Click the eye icon in the modal window.	"The user is redirected to the page with generated labels.
+The labels for all rack positions according to the previous set up are displayed.
+There are no errors."				
+9221	Test Case	Ability to generate rack labels in a bulk according to the new set up if rack updates are applied				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click on any empty place inside the Rack table.	"The modal window to update the Rack is displayed.
+The structure inside the modal window corresponds the selected Rack structure.
+The eye icon is displayed within the modal window."				
+			4	Change any values in the Columns/Rows fields inside the modal window.	"The corresponding values are changed.
+There are no errors."				
+			5	Click the "Apply" button.	"The modal window is closed.
+The Rack structure is changed correspondingly."				
+			6	Click on the empty place inside the Rack table.	"The modal window to update the Rack is displayed.
+The Columns/Rows values match the updated ones."				
+			7	Click the eye icon in the modal window.	"The user is redirected to the page with generated labels.
+The labels for all rack positions according to the new set up are displayed.
+There are no errors."				
+9224	Test Case	Ability to generate rack labels with a new prefix in case of the prefix is updated				2	WMS	Yuliya Balakis <yuliya.balakis@rosaprima.com>	Design
+			1	Authorize in the WMS.	"The user is on the AWB Summary page.
+The AWB list is displayed."				
+			2	Go to the Warehouse Configuration tab.	"The user is redircted to the Warehouse Configuration page.
+The structure of the first Warehouse from the list is displayed."				
+			3	Click on any empty place inside the Rack table.	"The modal window to update the Rack is displayed.
+The structure inside the modal window corresponds the selected Rack structure."				
+			4	Change a Rack prefix in the modal window.	"The Rack prefix is changed.
+There are no errors."				
+			5	Click the "Apply" button in the modal window.	"The modal window to update a Rack is closed.
+The Rack prefix is changed."				
+			6	Click the whole table with the updated prefix.	"The modal window to update a Rack is open.
+The new prefix according to the changed one is displayed in the field. "				
+			7	 Click the eye icon in the modal window.	"The modal window is closed.
+The user is redirected to the page with label genearting.
+The generated labels are in a new prefix."				

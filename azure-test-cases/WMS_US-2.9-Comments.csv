@@ -1,0 +1,68 @@
+ID	Work Item Type	Title	Test Step	Step Action	Step Expected	Priority	Area Path	Assigned To	State
+9115	Test Case	Ability to open Comments drawer for specific AWB				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Navigate to AWB Summary page for any AWB.  	The page is opened and AWB summary table is displayed.  				
+			2	Click the Comments icon in any AWB row.	Comments drawer is opened as a right‑side panel, comments count is shown in the drawer header.				
+9116	Test Case	Ability to view list of comments for selected AWB				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for any AWB with existing comments.  	Comments drawer is opened.  				
+			2	Check the comments list. 	The list displays all comments related to the selected AWB in reverse chronological order (newest on top).  				
+9117	Test Case	Comment item details				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for any AWB with existing comments.  	Comments drawer is opened.  				
+			2	Check any comment item in the list.  	Each comment shows author, timestamp and comment text.  				
+9118	Test Case	Ability to scroll long list of comments				3	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for an AWB with many comments (list taller than drawer height).	Comments drawer is opened, vertical scrollbar is displayed.  				
+			2	Scroll the comments list to the bottom and back to the top.  	User can scroll through the list and all comments become visible without layout issues.  				
+9119	Test Case	Ability to add a new comment				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for any AWB.  	"Comments drawer is opened.
+Comment input field and Comment button are displayed.  "				
+			2	Enter any valid text within allowed length into the comment input field.	Text is entered, no validation message is shown.  				
+			3	Click the Comment button. 	"System validates the input.
+Saves the comment.
+The new comment appears at the top of the list.  "				
+9120	Test Case	Clearing comment input after successful submit				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	 Open Comments drawer for any AWB.  	Comment input field is displayed.  				
+			2	 Enter any valid text and click Comment button.	Comment is saved and appears on top of the list.  				
+			3	Check the comment input field. 	Comment input field is cleared and ready for a new comment.  				
+9121	Test Case	Validation of maximum comment length				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for any AWB.	Comments drawer is opened.				
+			2	Enter text longer than maximum allowed length	System prevents saving the comment.				
+9122	Test Case	Validation of minimum comment length				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for any AWB. 	Comments drawer is opened.				
+			2	Enter a text that does not exceed the minimum allowed length.	System prevents saving the comment				
+9123	Test Case	Ability to delete own comment				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for the AWB where current user has at least one comment.  	"Comments drawer is opened.
+The ellipsis button is displayed.
+
+"				
+			2	Click the ellipsis button	The delete icon is displayed				
+			3	Click the Delete icon	"Confirmation dialog “Delete comment” is displayed  with message "Are you sure you want to delete this comment?"
+Confirm and Cancel buttons are displayed."				
+			4	Click the Confirm button. 	"System removes the selected comment.
+The comment disappears from the list.  "				
+9124	Test Case	Cancel deletion of own comment				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for the AWB where current user has at least one comment. 	"Comments drawer is opened.
+The ellipsis button is displayed."				
+			2	Click the ellipsis button	The delete icon is displayed				
+			3	Click the Delete icon	"Confirmation dialog “Delete comment” is displayed  with message "Are you sure you want to delete this comment?"
+Confirm and Cancel buttons are displayed."				
+			4	Click the Cancel button.	Dialog is closed, no comments are removed from the list.  				
+9125	Test Case	Delete action not available for comments of other users				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Open Comments drawer for an AWB containing comments authored by different users.  	Comments drawer is opened.				
+			2	 Check comments not authored by current user.  	"The ellipsis button is displayed.
+Delete action is not available for these comments."				
+9126	Test Case	Ability to see the corresponding error pop-up window when trying to add a comment				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	 Go to the AWB Summary page.  	"The page is open. 
+The AWB Summary table is displayed."				
+			2	Turn off the internet in the DevTools.	The internet is turned off.				
+			3	Click the Comments icon for any AWB. 	"The comments drawer is opened. 
+Comments are not loaded. 
+The error pop‑up “Unable to load comments. Please try again later.” is displayed."				
+9127	Test Case	Ability to see the corresponding error pop-up window when trying to delete a comment				2	WMS	Khadunou Ilya <khadunou.ilya@rosaprima.com>	Design
+			1	Go to the AWB Summary page. 	"The page is open. 
+The AWB Summary table is displayed."				
+			2	 Click the Comments icon for this AWB.  	"The comments drawer is opened.
+ The user’s own comments are displayed."				
+			3	Turn off the internet in the DevTools.	The internet is turned off.				
+			4	Click the delete icon on any own comment.  	The confirmation pop‑up “Delete comment” is displayed.				
+			5	Click the Confirm button.	"The request to delete the comment fails with the appropriate error. 
+The comment is not removed from the list. 
+The error pop‑up “Unable to delete comment. Please try again.” is displayed."				
